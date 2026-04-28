@@ -1,0 +1,96 @@
+﻿@model projectwdt.Models.Lesson
+
+@{
+    ViewData["Title"] = "إضافة درس جديد";
+}
+
+<div class="container mt-4 text-end" dir="rtl">
+    <h1 class="fw-bold" style="color: #1a1a1a;">إضافة درس جديد</h1>
+    <p class="text-muted">قم بتعبئة بيانات الدرس ورفع ملف الفيديو الخاص به</p>
+    <hr style="border-top: 2px solid #2d34e3; opacity: 1;" />
+
+    <div class="row justify-content-end">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 p-4 mb-5">
+                <form asp-action="Create" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="Title" class="control-label fw-bold mb-2">عنوان الدرس</label>
+                        <input asp-for="Title" class="form-control shadow-sm" style="border-radius: 8px;" placeholder="مثلاً: مقدمة في لغة C#" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="control-label fw-bold" style="color: #2d34e3;">📹 ارفع ملف الفيديو من جهازك:</label>
+                        <input type="file" name="videoFile" class="form-control shadow-sm" style="border-radius: 8px;" accept="video/mp4,video/x-m4v,video/*" />
+                        <small class="text-muted d-block mt-1">✅ يفضل بصيغة MP4 وبحجم لا يتعدى 500 ميجا.</small>
+                        <span class="text-danger" id="videoFileError"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-4">
+                                <label asp-for="Order" class="control-label fw-bold mb-2">ترتيب الدرس في الكورس</label>
+                                <input asp-for="Order" class="form-control shadow-sm" style="border-radius: 8px;" type="number" min="1" />
+                                <span asp-validation-for="Order" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-4">
+                                <label asp-for="Duration" class="control-label fw-bold mb-2">المدة (دقائق)</label>
+                                <input asp-for="Duration" class="form-control shadow-sm" style="border-radius: 8px;" placeholder="مثلاً: 15" />
+                                <span asp-validation-for="Duration" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="CourseId" class="control-label fw-bold mb-2">تابع لكورس:</label>
+                        <select asp-for="CourseId" class="form-select shadow-sm" style="border-radius: 8px;" asp-items="ViewBag.CourseId">
+                            <option value="">-- اختر الكورس --</option>
+                        </select>
+                        <span asp-validation-for="CourseId" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="Description" class="control-label fw-bold mb-2">وصف الدرس</label>
+                        <textarea asp-for="Description" class="form-control shadow-sm" style="border-radius: 8px;" rows="3" placeholder="ماذا سيتعلم الطالب في هذا الدرس؟"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mt-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary fw-bold px-4 shadow-sm" style="background-color: #2d34e3; border: none; border-radius: 8px;">
+                            <i class="fas fa-save"></i> حفظ ونشر الدرس
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary fw-bold px-4 shadow-sm" style="border-radius: 8px;">
+                            <i class="fas fa-arrow-right"></i> إلغاء العودة
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // التحقق من حجم الفيديو قبل الرفع
+        document.querySelector('input[name="videoFile"]').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const maxSize = 500 * 1024 * 1024; // 500 ميجا
+            const errorSpan = document.getElementById('videoFileError');
+
+            if (file && file.size > maxSize) {
+                errorSpan.innerText = '❌ حجم الفيديو يتجاوز 500 ميجا. يرجى اختيار ملف أصغر.';
+                this.value = ''; // مسح الملف
+            } else {
+                errorSpan.innerText = '';
+            }
+        });
+    </script>
+}

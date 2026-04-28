@@ -1,0 +1,166 @@
+﻿@model projectwdt.Models.LessonProgress
+
+@{
+    ViewData["Title"] = "تسجيل تقدم الدرس";
+}
+
+<style>
+    /* CSS مخصص لصفحة تسجيل التقدم */
+    .create-card {
+        background: #ffffff;
+        border-radius: 20px;
+        border: none;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+
+    .card-header-custom {
+        background: linear-gradient(135deg, #2d34e3 0%, #1a1f9e 100%);
+        color: white;
+        padding: 25px;
+        text-align: center;
+        border: none;
+    }
+
+    .form-label-custom {
+        font-weight: 600;
+        color: #4a5568;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .form-control-custom {
+        border-radius: 10px;
+        border: 2px solid #edf2f7;
+        padding: 12px 15px;
+        transition: all 0.3s;
+    }
+
+        .form-control-custom:focus {
+            border-color: #2d34e3;
+            box-shadow: 0 0 0 3px rgba(45, 52, 227, 0.1);
+            outline: none;
+        }
+
+    .btn-create {
+        background: linear-gradient(135deg, #2d34e3 0%, #1a1f9e 100%);
+        border: none;
+        padding: 12px 30px;
+        border-radius: 10px;
+        font-weight: bold;
+        transition: 0.3s;
+        width: 100%;
+    }
+
+        .btn-create:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(45, 52, 227, 0.3);
+        }
+
+    .back-link {
+        color: #718096;
+        text-decoration: none;
+        transition: 0.3s;
+        display: inline-block;
+        margin-top: 20px;
+    }
+
+        .back-link:hover {
+            color: #2d34e3;
+        }
+
+    .custom-check {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+    }
+</style>
+
+<div class="container py-5" dir="rtl">
+    <div class="row justify-content-center text-end">
+        <div class="col-md-8 col-lg-6">
+
+            <div class="card create-card">
+                <div class="card-header-custom">
+                    <h3 class="mb-0 fw-bold"><i class="fas fa-tasks ms-2"></i> إضافة تقدم جديد</h3>
+                    <p class="mb-0 opacity-75 small">تتبع نشاط الطالب في الدروس</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3 small"></div>
+
+                        <div class="row g-4">
+                            @* اختيار الطالب *@
+                            <div class="col-md-6">
+                                <label asp-for="UserId" class="form-label-custom">اسم الطالب</label>
+                                <select asp-for="UserId" class="form-select form-control-custom" asp-items="ViewBag.UserId">
+                                    <option value="">-- اختر الطالب --</option>
+                                </select>
+                            </div>
+
+                            @* اختيار الدرس *@
+                            <div class="col-md-6">
+                                <label asp-for="LessonId" class="form-label-custom">الدرس</label>
+                                <select asp-for="LessonId" class="form-select form-control-custom" asp-items="ViewBag.LessonId">
+                                    <option value="">-- اختر الدرس --</option>
+                                </select>
+                            </div>
+
+                            @* نسبة الإنجاز *@
+                            <div class="col-md-6">
+                                <label asp-for="ProgressPercentage" class="form-label-custom">نسبة الإنجاز (%)</label>
+                                <input asp-for="ProgressPercentage" class="form-control form-control-custom" placeholder="مثلاً: 75" />
+                                <span asp-validation-for="ProgressPercentage" class="text-danger small"></span>
+                            </div>
+
+                            @* حالة الإكمال *@
+                            <div class="col-md-6 d-flex align-items-end">
+                                <div class="form-check p-0 m-0 d-flex align-items-center bg-light p-2 rounded-3 w-100 h-100" style="border: 2px solid #edf2f7;">
+                                    <input class="form-check-input custom-check ms-3 me-0" asp-for="IsCompleted" id="flexCheckDefault" />
+                                    <label class="form-check-label fw-bold" for="flexCheckDefault">
+                                        تم الانتهاء من الدرس
+                                    </label>
+                                </div>
+                            </div>
+
+                            @* تاريخ آخر مشاهدة *@
+                            <div class="col-md-6">
+                                <label asp-for="LastWatchedAt" class="form-label-custom">آخر مشاهدة</label>
+                                <input asp-for="LastWatchedAt" class="form-control form-control-custom" />
+                                <span asp-validation-for="LastWatchedAt" class="text-danger small"></span>
+                            </div>
+
+                            @* تاريخ الإكمال *@
+                            <div class="col-md-6">
+                                <label asp-for="CompletedAt" class="form-label-custom">تاريخ الإكمال</label>
+                                <input asp-for="CompletedAt" class="form-control form-control-custom" />
+                                <span asp-validation-for="CompletedAt" class="text-danger small"></span>
+                            </div>
+
+                            @* أزرار التحكم *@
+                            <div class="col-12 mt-5">
+                                <button type="submit" class="btn btn-primary btn-create text-white">
+                                    <i class="fas fa-plus-circle ms-2"></i> حفظ البيانات
+                                </button>
+
+                                <div class="text-center">
+                                    <a asp-action="Index" class="back-link">
+                                        <i class="fas fa-arrow-right ms-1"></i> العودة للقائمة
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

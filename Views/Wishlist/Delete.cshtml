@@ -1,0 +1,128 @@
+﻿@model projectwdt.Models.Wishlist
+
+@{
+    ViewData["Title"] = "حذف من السلة";
+}
+
+<style>
+    /* ستايل صفحة حذف الأمنية الموحد */
+    .delete-wish-card {
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(220, 53, 69, 0.1);
+        overflow: hidden;
+        border: none;
+    }
+
+    .delete-wish-header {
+        background: linear-gradient(135deg, #f06292 0%, #d81b60 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .heart-broken-icon {
+        font-size: 3.5rem;
+        margin-bottom: 15px;
+        display: block;
+        animation: pulse-subtle 1.5s infinite;
+    }
+
+    @@keyframes pulse-subtle {
+        0% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.05);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 0;
+        border-bottom: 1px solid #f1f3f5;
+    }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+    .info-label {
+        font-weight: bold;
+        color: #4a5568;
+    }
+
+    .info-value {
+        color: #2d3748;
+        font-weight: 600;
+    }
+
+    .btn-confirm-delete {
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 12px;
+        font-weight: bold;
+        width: 100%;
+        transition: 0.3s;
+    }
+
+        .btn-confirm-delete:hover {
+            background: #a71d2a;
+            box-shadow: 0 8px 20px rgba(220, 53, 69, 0.3);
+            transform: translateY(-2px);
+        }
+</style>
+
+<div class="container py-5 text-end" dir="rtl">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card delete-wish-card">
+
+                @* الهيدر *@
+                <div class="delete-wish-header">
+                    <i class="fas fa-heart-broken heart-broken-icon"></i>
+                    <h3 class="fw-bold mb-1">إزالة من قائمة السلة</h3>
+                    <p class="mb-0 opacity-75 small">هل أنت متأكد من رغبتك في إزالة هذا الكورس من السلة؟</p>
+                </div>
+
+                @* عرض البيانات *@
+                <div class="card-body p-4 p-md-5">
+                    <div class="info-row">
+                        <span class="info-label">اسم الكورس:</span>
+                        <span class="info-value text-primary">@Model.Course.Title</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">البريد الإلكتروني:</span>
+                        <span class="info-value">@Model.User.Email</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">تاريخ الإضافة:</span>
+                        <span class="info-value" dir="ltr">@Model.AddedAt.ToString("yyyy-MM-dd")</span>
+                    </div>
+
+                    @* الأكشن *@
+                    <div class="mt-5 text-center">
+                        <form asp-action="Delete">
+                            <input type="hidden" asp-for="WishlistId" />
+                            <button type="submit" class="btn btn-confirm-delete mb-3">
+                                <i class="fas fa-trash-alt ms-2"></i> تأكيد الإزالة
+                            </button>
+                            <br />
+                            <a asp-action="Index" class="text-muted text-decoration-none small fw-bold">
+                                <i class="fas fa-undo ms-1"></i> تراجع، اتركها في القائمة
+                            </a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

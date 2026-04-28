@@ -1,0 +1,128 @@
+﻿@{
+    ViewData["Title"] = "اتصل بنا";
+}
+
+<style>
+    /* CSS الخاص بصفحة اتصل بنا */
+    .contact-card {
+        transition: all 0.3s ease;
+        border-radius: 15px;
+    }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+        }
+
+    .icon-box {
+        width: 70px;
+        height: 70px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .bg-primary-soft {
+        background-color: rgba(13, 110, 253, 0.1);
+    }
+
+    .bg-success-soft {
+        background-color: rgba(40, 167, 69, 0.1);
+    }
+
+    .bg-warning-soft {
+        background-color: rgba(255, 193, 7, 0.1);
+    }
+
+    .custom-input {
+        border: 2px solid #f1f3f5;
+        border-radius: 12px;
+        padding: 12px 15px;
+        background-color: #f8f9fa;
+        transition: all 0.2s;
+    }
+
+        .custom-input:focus {
+            border-color: #0d6efd;
+            background-color: #fff;
+            box-shadow: none;
+        }
+
+    .side-info {
+        background: linear-gradient(135deg, #0d6efd 0%, #004fb0 100%);
+        color: white;
+        border-radius: 15px 0 0 15px;
+    }
+</style>
+
+<div class="container py-5 mt-4" dir="rtl">
+    <div class="text-center mb-5">
+        <h6 class="text-primary fw-bold text-uppercase">تواصل معنا</h6>
+        <h2 class="display-5 fw-bold text-dark">يسعدنا دائماً <span class="text-primary">الرد عليك</span></h2>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-4">
+            <div class="card contact-card border-0 shadow-sm text-center p-4">
+                <div class="icon-box bg-warning-soft text-warning mx-auto mb-3"><i class="fas fa-map-marker-alt fa-2x"></i></div>
+                <h5 class="fw-bold">عنواننا</h5>
+                <p class="text-muted mb-0 small">القاهرة، جمهورية مصر العربية</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card contact-card border-0 shadow-sm text-center p-4">
+                <div class="icon-box bg-success-soft text-success mx-auto mb-3"><i class="fas fa-phone-alt fa-2x"></i></div>
+                <h5 class="fw-bold">رقم الهاتف</h5>
+                <p class="text-muted mb-0 small" dir="ltr">+20 01023985961</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card contact-card border-0 shadow-sm text-center p-4">
+                <div class="icon-box bg-primary-soft text-primary mx-auto mb-3"><i class="fas fa-envelope fa-2x"></i></div>
+                <h5 class="fw-bold">البريد الإلكتروني</h5>
+                <p class="text-muted mb-0 small">info@codeacademy.com</p>
+            </div>
+        </div>
+
+        <div class="col-lg-10 mt-5">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="row g-0">
+                    <div class="col-md-4 side-info p-5 d-none d-md-flex flex-column justify-content-center">
+                        <h4 class="fw-bold mb-4 text-white">لماذا تتواصل معنا؟</h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-3"><i class="fas fa-check-circle ms-2 text-white-50"></i> دعم فني متاح 24/7</li>
+                            <li class="mb-3"><i class="fas fa-check-circle ms-2 text-white-50"></i> استفسارات عن الكورسات</li>
+                            <li class="mb-3"><i class="fas fa-check-circle ms-2 text-white-50"></i> اقتراحات للتطوير</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-8 p-5 bg-white text-end">
+                        <form>
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">الاسم</label>
+                                    <input type="text" class="form-control custom-input" placeholder=" ">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">البريد</label>
+                                    <input type="email" class="form-control custom-input" placeholder="example@mail.com">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-bold">الموضوع</label>
+                                    <input type="text" class="form-control custom-input" placeholder="كيف نساعدك؟">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-bold">الرسالة</label>
+                                    <textarea class="form-control custom-input" rows="4"></textarea>
+                                </div>
+                                <div class="col-12 text-center">
+                                    <button type="submit" class="btn btn-primary btn-lg px-5 rounded-pill shadow-sm">إرسال <i class="fas fa-paper-plane me-2"></i></button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

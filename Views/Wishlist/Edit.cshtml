@@ -1,0 +1,126 @@
+﻿@model projectwdt.Models.Wishlist
+
+@{
+    ViewData["Title"] = "تعديل قائمة السلة";
+}
+
+<style>
+    /* ستايل صفحة تعديل الأمنية الموحد */
+    .wish-edit-card {
+        border-radius: 20px;
+        border: none;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1) !important;
+        overflow: hidden;
+    }
+
+    .wish-edit-header {
+        background: linear-gradient(135deg, #f06292 0%, #ad1457 100%);
+        padding: 30px;
+    }
+
+    .form-control-custom {
+        border-radius: 12px;
+        border: 2px solid #edf2f7;
+        padding: 12px 15px;
+        transition: all 0.3s ease;
+    }
+
+        .form-control-custom:focus {
+            border-color: #f06292;
+            box-shadow: 0 0 0 4px rgba(240, 98, 146, 0.1);
+            outline: none;
+        }
+
+    .btn-update-wish {
+        background: linear-gradient(135deg, #f06292 0%, #ad1457 100%);
+        border: none;
+        border-radius: 12px;
+        padding: 15px;
+        font-weight: bold;
+        color: white;
+        transition: 0.3s;
+    }
+
+        .btn-update-wish:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(240, 98, 146, 0.3);
+            color: white;
+        }
+
+    .wish-label {
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .pink-icon {
+        color: #f06292;
+        margin-left: 8px;
+    }
+</style>
+
+<div class="container py-5" dir="rtl">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6 text-end">
+            <div class="card wish-edit-card">
+
+                @* الرأس *@
+                <div class="wish-edit-header text-white text-center">
+                    <h3 class="fw-bold mb-0"><i class="fas fa-edit ms-2"></i> تعديل بيانات السلة</h3>
+                    <p class="opacity-75 mb-0 mt-2 small">تحديث تفاصيل الكورس في القائمة </p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                        @* الحقل المخفي للاي دي *@
+                        <input type="hidden" asp-for="WishlistId" />
+
+                        @* المستخدم *@
+                        <div class="form-group mb-4">
+                            <label asp-for="UserId" class="wish-label"><i class="fas fa-user pink-icon"></i> الطالب</label>
+                            <select asp-for="UserId" class="form-select form-control-custom" asp-items="ViewBag.UserId"></select>
+                            <span asp-validation-for="UserId" class="text-danger small"></span>
+                        </div>
+
+                        @* الكورس *@
+                        <div class="form-group mb-4">
+                            <label asp-for="CourseId" class="wish-label"><i class="fas fa-graduation-cap pink-icon"></i> الكورس</label>
+                            <select asp-for="CourseId" class="form-select form-control-custom" asp-items="ViewBag.CourseId"></select>
+                            <span asp-validation-for="CourseId" class="text-danger small"></span>
+                        </div>
+
+                        @* التاريخ *@
+                        <div class="form-group mb-4">
+                            <label asp-for="AddedAt" class="wish-label"><i class="fas fa-calendar-alt pink-icon"></i> تاريخ الإضافة</label>
+                            <input asp-for="AddedAt" class="form-control form-control-custom" />
+                            <span asp-validation-for="AddedAt" class="text-danger small"></span>
+                        </div>
+
+                        @* زر الحفظ *@
+                        <div class="form-group mt-5">
+                            <button type="submit" class="btn btn-update-wish w-100 shadow-sm">
+                                <i class="fas fa-save ms-2"></i> حفظ التغييرات
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-footer bg-light text-center py-3">
+                    <a asp-action="Index" class="text-secondary text-decoration-none small fw-bold">
+                        <i class="fas fa-arrow-right ms-1"></i> العودة للقائمة
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

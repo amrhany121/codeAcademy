@@ -1,0 +1,79 @@
+﻿@model IEnumerable<projectwdt.Models.Category>
+
+@{
+    ViewData["Title"] = "الأقسام";
+}
+
+<div class="container mt-4 text-end" dir="rtl">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold" style="color: #1a1a1a;">📂 أقسام المنصة</h1>
+            <p class="text-muted small">إدارة وتصنيف مجالات الكورسات</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary fw-bold shadow-sm" style="background-color: #2d34e3; border: none; border-radius: 8px; padding: 10px 20px;">
+            <i class="fas fa-plus-circle me-1"></i> إضافة قسم جديد
+        </a>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-5">
+            <div class="input-group shadow-sm" style="border-radius: 10px; overflow: hidden;">
+                <span class="input-group-text bg-white border-0"><i class="fas fa-search text-muted"></i></span>
+                <input type="text" id="categorySearch" class="form-control border-0" placeholder="ابحث عن قسم معين (برمجة، تصميم...)">
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0" style="border-radius: 15px; overflow: hidden;">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0 text-center align-middle" id="categoryTable">
+                <thead style="background-color: #1a1a1a; color: white;">
+                    <tr>
+                        <th class="py-3">اسم القسم</th>
+                        <th class="py-3">العمليات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold text-dark">
+                                @Html.DisplayFor(modelItem => item.CategoryName)
+                            </td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    <a asp-action="Edit" asp-route-id="@item.CategoryId" class="btn btn-outline-primary btn-sm mx-1 shadow-sm" style="border-radius: 5px;">
+                                        <i class="fas fa-edit"></i> تعديل
+                                    </a>
+
+                                    <a asp-action="Details" asp-route-id="@item.CategoryId" class="btn btn-outline-secondary btn-sm mx-1 shadow-sm" style="border-radius: 5px;">
+                                        <i class="fas fa-info-circle"></i> التفاصيل
+                                    </a>
+
+                                    <a asp-action="Delete" asp-route-id="@item.CategoryId" class="btn btn-outline-danger btn-sm mx-1 shadow-sm" style="border-radius: 5px;">
+                                        <i class="fas fa-trash-alt"></i> حذف
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // سكريبت البحث الفوري للأقسام
+            $("#categorySearch").on("keyup", function () {
+                var value = $(this).val().toLowerCase();
+                $("#categoryTable tbody tr").filter(function () {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+                });
+            });
+        });
+    </script>
+}

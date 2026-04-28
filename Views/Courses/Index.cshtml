@@ -1,0 +1,171 @@
+﻿@model IEnumerable<projectwdt.Models.Course>
+
+<div class="container mt-5" dir="rtl">
+    <div class="d-flex justify-content-between align-items-center mb-5 flex-wrap gap-3">
+        <div>
+            <h2 class="fw-bold text-dark mb-1"><i class="fa fa-graduation-cap text-primary"></i> مستودع الكورسات</h2>
+            <p class="text-muted mb-0 small">اكتشف وتعلم مهارات جديدة اليوم</p>
+        </div>
+
+        @if (User.IsInRole("Admin") || User.IsInRole("Instructor"))
+        {
+            <a asp-action="Create" class="btn btn-success btn-lg shadow-sm px-4 rounded-pill">
+                <i class="fa fa-plus-circle ms-1"></i> إضافة كورس جديد
+            </a>
+        }
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-lg-7 mx-auto">
+            <form asp-action="Index" method="get" class="search-wrapper d-flex shadow-sm rounded-pill p-1 bg-white border">
+                <input type="text" name="searchString" class="form-control border-0 bg-transparent px-4 py-2"
+                       placeholder="عن ماذا تريد أن تتعلم؟" value="@ViewData["CurrentFilter"]" />
+
+                <div class="d-flex gap-1">
+                    @if (!string.IsNullOrEmpty(ViewData["CurrentFilter"]?.ToString()))
+                    {
+                        <a asp-action="Index" class="btn btn-light rounded-pill px-3">إلغاء</a>
+                    }
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                        <i class="fa fa-search ms-1"></i> بحث
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @* عرض الكروت للطلاب والزوار *@
+    @if (User.IsInRole("Student") || !User.Identity.IsAuthenticated)
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 course-card border-0 shadow-sm">
+                        <div class="position-relative">
+                            <img src="~/images/@item.ImageUrl"
+                                 class="card-img-top"
+                                 alt="@item.Title"
+                                 style="height: 220px; object-fit: cover;"
+                                 onerror="this.src='/images/default.jpg';">
+
+                            @if (item.Price == 0)
+                            {
+                                <span class="badge bg-success position-absolute top-0 start-0 m-3 shadow-sm">مجاني</span>
+                            }
+                        </div>
+
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="badge bg-soft-info text-primary">@(item.Category?.CategoryName ?? "عام")</span>
+                                <span class="text-success fw-bold">@item.Price.ToString("N0") ج.م</span>
+                            </div>
+
+                            <h5 class="card-title fw-bold text-dark mb-3">@item.Title</h5>
+
+                            <div class="d-flex align-items-center text-muted small mb-3">
+                                <i class="fa fa-chalkboard-teacher ms-2"></i>
+                                <span>@(item.Instructor?.Name ?? "مدرس غير معروف")</span>
+                            </div>
+                        </div>
+
+                        <div class="card-footer bg-transparent border-0 p-3 pt-0">
+                            <a asp-action="Details" asp-route-id="@item.CourseId" class="btn btn-outline-primary w-100 rounded-pill fw-bold">
+                                تفاصيل الكورس <i class="fas fa-arrow-left me-1 small"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        @* شكل العرض للأدمن والمدرس: جدول البيانات *@
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr class="text-muted small">
+                                <th class="ps-4">اسم الكورس</th>
+                                <th>السعر</th>
+                                <th>المدرس</th>
+                                <th>القسم</th>
+                                <th class="text-center pe-4">العمليات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="d-flex align-items-center">
+                                            <img src="~/images/@item.ImageUrl" class="rounded ms-3" width="45" height="45" style="object-fit: cover;" onerror="this.src='/images/default.jpg';">
+                                            <span class="fw-bold text-dark">@item.Title</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-light text-success fw-bold fs-6">@item.Price.ToString("N0") ج.م</span></td>
+                                    <td class="text-muted">@(item.Instructor?.Name ?? "—")</td>
+                                    <td><span class="badge rounded-pill bg-light text-dark border">@(item.Category?.CategoryName ?? "غير مصنف")</span></td>
+                                    <td class="text-center pe-4">
+                                        <div class="btn-group shadow-sm rounded">
+                                            <a asp-action="Edit" asp-route-id="@item.CourseId" class="btn btn-sm btn-white text-warning" title="تعديل"><i class="fa fa-edit"></i></a>
+                                            <a asp-action="Details" asp-route-id="@item.CourseId" class="btn btn-sm btn-white text-info" title="عرض"><i class="fa fa-eye"></i></a>
+                                            <a asp-action="Delete" asp-route-id="@item.CourseId" class="btn btn-sm btn-white text-danger" title="حذف"><i class="fa fa-trash"></i></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .course-card {
+        transition: all 0.3s ease;
+    }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+        }
+
+    .bg-soft-info {
+        background-color: #e0f2f1;
+        color: #00897b;
+        padding: 5px 12px;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 0.75rem;
+    }
+
+    .search-wrapper:focus-within {
+        border-color: #0d6efd !important;
+        ring: 0.2rem rgba(13,110,253,.25);
+    }
+
+    .btn-white {
+        background: white;
+        border: 1px solid #eee;
+    }
+
+        .btn-white:hover {
+            background: #f8f9fa;
+        }
+
+    .table thead th {
+        border-top: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+    }
+</style>

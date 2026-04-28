@@ -1,0 +1,164 @@
+﻿@model projectwdt.Models.Users
+
+@{
+    ViewData["Title"] = "إنشاء حساب جديد";
+}
+
+<style>
+    /* تصحيح الستايل ليتماشى مع ديزاين المنصة */
+    .register-card {
+        border-radius: 20px;
+        border: none;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1) !important;
+        overflow: hidden;
+    }
+
+    .register-header {
+        background: linear-gradient(135deg, #2d34e3 0%, #1a1f9e 100%);
+        padding: 30px;
+    }
+
+    .form-control-custom {
+        border-radius: 10px;
+        border: 2px solid #edf2f7;
+        padding: 12px 15px;
+        transition: all 0.3s;
+    }
+
+        .form-control-custom:focus {
+            border-color: #2d34e3;
+            box-shadow: 0 0 0 3px rgba(45, 52, 227, 0.1);
+            outline: none;
+        }
+
+    .btn-submit-custom {
+        background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+        border: none;
+        border-radius: 12px;
+        padding: 15px;
+        font-weight: bold;
+        font-size: 1.1rem;
+        transition: 0.3s;
+    }
+
+        .btn-submit-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(40, 167, 69, 0.3);
+        }
+
+    .field-icon {
+        color: #2d34e3;
+        margin-left: 8px;
+    }
+
+    .alert-custom {
+        border-radius: 12px;
+        border: none;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+</style>
+
+<div class="container py-5" dir="rtl">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6 text-end">
+            <div class="card register-card">
+                <div class="register-header text-white text-center">
+                    <h3 class="fw-bold mb-0"><i class="fas fa-user-plus ms-2"></i> إنشاء حساب جديد</h3>
+                    <p class="opacity-75 mb-0 mt-2 small">انضم إلى مجتمعنا التعليمي اليوم</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                        @* الاسم *@
+                        <div class="form-group mb-4">
+                            <label asp-for="Name" class="control-label fw-bold mb-2"><i class="fas fa-id-card field-icon"></i> الاسم الكامل</label>
+                            <input asp-for="Name" class="form-control form-control-custom" placeholder="ادخل اسمك الثنائي..." />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+
+                        @* البريد *@
+                        <div class="form-group mb-4">
+                            <label asp-for="Email" class="control-label fw-bold mb-2"><i class="fas fa-envelope field-icon"></i> البريد الإلكتروني</label>
+                            <input asp-for="Email" class="form-control form-control-custom text-start" type="email" placeholder="example@mail.com" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        @* الباسورد *@
+                        <div class="form-group mb-4">
+                            <label asp-for="Password" class="control-label fw-bold mb-2"><i class="fas fa-lock field-icon"></i> كلمة المرور</label>
+                            <input asp-for="Password" class="form-control form-control-custom text-start" type="password" placeholder="********" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        @* الرتبة *@
+                        <div class="form-group mb-4">
+                            @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                            {
+                                <label asp-for="Role" class="control-label fw-bold mb-2"><i class="fas fa-users-cog field-icon"></i> نوع الحساب</label>
+                                <select asp-for="Role" id="roleSelect" class="form-select form-control-custom" asp-items="ViewBag.Roles">
+                                    <option value="">-- اختر نوع الحساب --</option>
+                                </select>
+                            }
+                            <span asp-validation-for="Role" class="text-danger small"></span>
+                        </div>
+
+                        @* الحقول الديناميكية *@
+                        <div id="instructorFields" style="display:none;" class="alert alert-info alert-custom mt-3">
+                            <h6 class="fw-bold"><i class="fas fa-chalkboard-teacher ms-2"></i> بيانات خاصة بالمدرس:</h6>
+                            <hr />
+                            <div class="form-group">
+                                <label class="control-label small fw-bold mb-1">التخصص الأكاديمي</label>
+                                <input type="text" class="form-control form-control-custom form-control-sm" placeholder="مثلاً: مبرمج ويب، مهندس برمجيات" />
+                            </div>
+                        </div>
+
+                        <div id="studentFields" style="display:none;" class="alert alert-success alert-custom mt-3">
+                            <p class="mb-0 small"><i class="fas fa-user-graduate ms-2"></i> أهلاً بك يا طالب العلم! حسابك سيتيح لك مشاهدة الكورسات والدروس.</p>
+                        </div>
+
+                        @* زر الإرسال *@
+                        <div class="form-group mt-5">
+                            <button type="submit" class="btn btn-success btn-lg w-100 btn-submit-custom">
+                                <i class="fas fa-check-circle ms-2"></i> إتمام التسجيل
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-footer bg-light text-center py-3">
+                    <a asp-action="Index" class="text-secondary text-decoration-none small fw-bold">
+                        <i class="fas fa-arrow-right ms-1"></i> العودة لقائمة المستخدمين
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#roleSelect').change(function () {
+                var selectedValue = $(this).val();
+
+                if (selectedValue === "Instructor") {
+                    $('#instructorFields').slideDown();
+                    $('#studentFields').hide();
+                }
+                else if (selectedValue === "Student") {
+                    $('#studentFields').slideDown();
+                    $('#instructorFields').hide();
+                }
+                else {
+                    $('#instructorFields').hide();
+                    $('#studentFields').hide();
+                }
+            });
+        });
+    </script>
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

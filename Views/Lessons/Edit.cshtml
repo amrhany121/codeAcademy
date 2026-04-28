@@ -1,0 +1,72 @@
+﻿@model projectwdt.Models.Lesson
+
+@{
+    ViewData["Title"] = "تعديل الدرس";
+}
+
+<div class="container mt-4 text-end" dir="rtl">
+    <h1 class="fw-bold" style="color: #1a1a1a;">تعديل الدرس</h1>
+    <h4 class="text-muted">تعديل بيانات الدرس: <span style="color: #2d34e3;">@Model.Title</span></h4>
+    <hr style="border-top: 2px solid #2d34e3; opacity: 1;" />
+
+    <div class="row justify-content-end">
+        <div class="col-md-7">
+            <div class="card shadow-sm border-0 p-4 mb-5">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    @* الـ ID مخفي زي ما هو *@
+                    <input type="hidden" asp-for="LessonId" />
+
+                    <div class="form-group mb-3 text-end">
+                        <label asp-for="Title" class="control-label fw-bold mb-2">عنوان الدرس</label>
+                        <input asp-for="Title" class="form-control shadow-sm" style="border-radius: 8px;" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3 text-end">
+                        <label asp-for="VideoUrl" class="control-label fw-bold mb-2">رابط الفيديو (Video URL)</label>
+                        <input asp-for="VideoUrl" class="form-control shadow-sm text-start" style="border-radius: 8px;" dir="ltr" />
+                        <small class="form-text text-muted">تأكد من صحة الرابط (يفضل رابط Embed).</small>
+                        <span asp-validation-for="VideoUrl" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3 text-end">
+                                <label asp-for="Order" class="control-label fw-bold mb-2">ترتيب الدرس</label>
+                                <input asp-for="Order" class="form-control shadow-sm" style="border-radius: 8px;" type="number" min="1" />
+                                <span asp-validation-for="Order" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3 text-end">
+                                <label asp-for="CourseId" class="control-label fw-bold mb-2">نقل إلى كورس آخر:</label>
+                                <select asp-for="CourseId" class="form-select shadow-sm" style="border-radius: 8px;" asp-items="ViewBag.CourseId"></select>
+                                <span asp-validation-for="CourseId" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary fw-bold px-4 shadow-sm w-100" style="background-color: #2d34e3; border: none; border-radius: 8px;">
+                            <i class="fas fa-save me-1"></i> حفظ التعديلات
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="text-start">
+                <a asp-action="Index" class="btn btn-outline-secondary fw-bold shadow-sm" style="border-radius: 8px;">
+                    <i class="fas fa-arrow-right me-1"></i> العودة لقائمة الدروس
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

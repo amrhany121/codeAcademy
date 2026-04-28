@@ -1,0 +1,44 @@
+﻿@model projectwdt.Models.Category
+
+@{
+    ViewData["Title"] = "حذف القسم";
+}
+
+<div class="container mt-4 text-end">
+    <h1 class="fw-bold text-danger">حذف القسم</h1>
+    <h4 class="text-muted">هل أنت متأكد من رغبتك في حذف هذا القسم نهائياً؟</h4>
+    <hr style="border-top: 2px solid #dc3545; opacity: 0.5;" />
+
+    <div class="row justify-content-end">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-danger text-white fw-bold">
+                    <i class="fas fa-exclamation-triangle ms-2"></i> تأكيد عملية الحذف
+                </div>
+                <div class="card-body p-4">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-3 fw-bold">
+                            @Html.DisplayNameFor(model => model.CategoryName)
+                        </dt>
+                        <dd class="col-sm-9 fs-5 text-dark">
+                            @Html.DisplayFor(model => model.CategoryName)
+                        </dd>
+                    </dl>
+                </div>
+                <div class="card-footer bg-light">
+                    <form asp-action="Delete" class="d-flex gap-2">
+                        <input type="hidden" asp-for="CategoryId" />
+
+                        <button type="submit" class="btn btn-danger fw-bold px-4 shadow-sm" style="border-radius: 8px;">
+                            <i class="fas fa-trash-alt"></i> تأكيد الحذف
+                        </button>
+
+                        <a asp-action="Index" class="btn btn-outline-secondary fw-bold px-4 shadow-sm" style="border-radius: 8px;">
+                            <i class="fas fa-arrow-right"></i> إلغاء والعودة
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

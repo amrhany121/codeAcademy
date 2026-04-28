@@ -1,0 +1,147 @@
+﻿@model projectwdt.Models.Course
+
+@{
+    ViewData["Title"] = "إضافة كورس جديد";
+}
+
+<div class="container mt-5" dir="rtl">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm border-0" style="border-radius: 15px; overflow: hidden;">
+                <div class="card-header py-4 text-center" style="background-color: #1a1a1a; color: white;">
+                    <h2 class="mb-0 fw-bold">
+                        <i class="fas fa-plus-circle ms-2" style="color: #2d34e3;"></i> إضافة كورس جديد
+                    </h2>
+                    <p class="text-muted small mb-0 mt-2">قم بتعبئة البيانات التالية لنشر كورس تعليمي جديد</p>
+                </div>
+
+                <div class="card-body p-5 bg-white">
+                    <form asp-action="Create" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger border-0 shadow-sm"></div>
+
+                        <div class="row g-4">
+                            <div class="col-md-8">
+                                <div class="form-group mb-4">
+                                    <label asp-for="Title" class="form-label fw-bold" style="color: #444;">اسم الكورس</label>
+                                    <input asp-for="Title" class="form-control form-control-lg shadow-sm" placeholder="أدخل اسم الكورس" style="border-radius: 10px; font-size: 1rem;" />
+                                    <span asp-validation-for="Title" class="text-danger small"></span>
+                                </div>
+
+                                <div class="form-group mb-4">
+                                    <label asp-for="Description" class="form-label fw-bold" style="color: #444;">وصف الكورس</label>
+                                    <textarea asp-for="Description" class="form-control shadow-sm" rows="5" placeholder="اكتب تفاصيل الكورس هنا..." style="border-radius: 10px;"></textarea>
+                                    <span asp-validation-for="Description" class="text-danger small"></span>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-4">
+                                            <label asp-for="Price" class="form-label fw-bold" style="color: #444;">السعر (ج.م)</label>
+                                            <div class="input-group shadow-sm" style="border-radius: 10px; overflow: hidden;">
+                                                <span class="input-group-text bg-light border-0"><i class="fas fa-tag text-muted"></i></span>
+                                                <input asp-for="Price" class="form-control border-0 py-2" type="number" step="0.01" />
+                                            </div>
+                                            <span asp-validation-for="Price" class="text-danger small"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-4">
+                                            <label asp-for="CategoryId" class="form-label fw-bold" style="color: #444;">القسم</label>
+                                            <select asp-for="CategoryId" class="form-select shadow-sm py-2" style="border-radius: 10px;" asp-items="ViewBag.CategoryId">
+                                                <option value="">-- اختر القسم --</option>
+                                            </select>
+                                            <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-4">
+                                            <label asp-for="InstructorId" class="form-label fw-bold" style="color: #444;">المدرس</label>
+                                            <select asp-for="InstructorId" class="form-select shadow-sm py-2" style="border-radius: 10px;" asp-items="ViewBag.InstructorId">
+                                                <option value="">-- اختر المدرس --</option>
+                                            </select>
+                                            <span asp-validation-for="InstructorId" class="text-danger small"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-4">
+                                            <label asp-for="CreatedAt" class="form-label fw-bold" style="color: #444;">تاريخ النشر</label>
+                                            <input asp-for="CreatedAt" class="form-control shadow-sm py-2" style="border-radius: 10px;" type="date" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                                            <span asp-validation-for="CreatedAt" class="text-danger small"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold" style="color: #444;">صورة الكورس</label>
+                                <div class="card border-0 shadow-sm text-center p-3" style="border-radius: 15px; background-color: #f8f9fa;">
+                                    <div id="imagePreview" class="d-flex align-items-center justify-content-center mb-3" style="min-height: 200px; border: 2px dashed #dee2e6; border-radius: 10px; background-color: white;">
+                                        <div class="text-muted">
+                                            <i class="fas fa-image fa-3x mb-2 shadow-text"></i>
+                                            <p class="small mb-0">المعاينة تظهر هنا</p>
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <input asp-for="ImageFile" type="file" class="form-control d-none" accept="image/*" id="imgInput" />
+                                        <button class="btn btn-outline-primary w-100 fw-bold" type="button" onclick="document.getElementById('imgInput').click();" style="border-radius: 8px;">
+                                            <i class="fas fa-upload me-1"></i> اختر صورة
+                                        </button>
+                                    </div>
+                                    <span asp-validation-for="ImageFile" class="text-danger small mt-1"></span>
+                                    <p class="text-muted extra-small mt-2">يفضل مقاس 800x600 px (JPG/PNG)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-5" style="opacity: 0.1;" />
+
+                        <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
+                            <button type="submit" class="btn btn-primary btn-lg px-5 fw-bold shadow-sm" style="background-color: #2d34e3; border: none; border-radius: 10px;">
+                                <i class="fas fa-save ms-2"></i> حفظ الكورس ونشره
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg px-5 fw-bold" style="border-radius: 10px;">
+                                <i class="fas fa-times ms-2"></i> إلغاء
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .extra-small {
+        font-size: 0.75rem;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #2d34e3;
+        box-shadow: 0 0 0 0.25rem rgba(45, 52, 227, 0.1);
+    }
+</style>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.getElementById('imgInput').addEventListener('change', function(e) {
+            const preview = document.getElementById('imagePreview');
+            const file = e.target.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    preview.innerHTML = `<img src="${event.target.result}" class="img-fluid rounded shadow-sm" style="max-height: 190px; width: 100%; object-fit: cover;" />`;
+                    preview.style.border = "none";
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+}

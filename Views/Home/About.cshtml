@@ -1,0 +1,117 @@
+﻿@{
+    ViewData["Title"] = "من نحن";
+}
+
+<style>
+    /* CSS الخاص بصفحة من نحن */
+    .about-section {
+        background-color: #f8f9fa;
+        border-radius: 20px;
+    }
+
+    .info-card {
+        background: #ffffff;
+        transition: all 0.3s ease;
+        border-right: 4px solid transparent !important;
+        height: 100%;
+    }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+            border-right-color: #2d34e3 !important;
+        }
+
+    .icon-circle {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .bg-warning-soft {
+        background-color: rgba(255, 193, 7, 0.1);
+    }
+
+    .bg-danger-soft {
+        background-color: rgba(220, 53, 69, 0.1);
+    }
+
+    .main-about-img {
+        width: 100%;
+        height: 450px;
+        object-fit: cover;
+        border-radius: 20px;
+    }
+
+    .stats-badge {
+        position: absolute;
+        bottom: 30px;
+        left: -20px;
+        background: #2d34e3;
+        color: white;
+        padding: 20px 30px;
+        border-radius: 15px;
+        text-align: center;
+        z-index: 2;
+        animation: float 3s ease-in-out infinite;
+    }
+
+    /* التعديل هنا: استخدام @@ لمنع تداخل Razor مع CSS */
+    @@keyframes float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+</style>
+
+<div class="container py-5 mt-4" dir="rtl">
+    <div class="row align-items-center g-5 text-end">
+        @* القسم الخاص بالصورة *@
+        <div class="col-lg-6 order-lg-2 position-relative">
+            <img src="~/images/about-img.jpg" class="img-fluid shadow-lg main-about-img" alt="من نحن"
+                 onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80';">
+
+            <div class="stats-badge shadow d-none d-md-block">
+                <h3 class="mb-0 fw-bold">+10k</h3>
+                <small>طالب متعلم</small>
+            </div>
+        </div>
+
+        @* القسم الخاص بالنصوص *@
+        <div class="col-lg-6 order-lg-1">
+            <h6 class="text-primary fw-bold text-uppercase mb-3">مرحباً بك في CodeAcademy</h6>
+            <h2 class="display-5 fw-bold mb-4">نحن نبني مستقبل <span class="text-primary">البرمجة</span> العربي</h2>
+            <p class="text-muted lead mb-5" style="line-height: 1.8; text-align: justify;">
+                نحن منصة **CodeAcademy**، نسعى لتوفير أفضل تجربة تعليمية للطلاب في الوطن العربي. هدفنا هو تبسيط العلوم البرمجية والتقنية وتقديمها بشكل احترافي يناسب سوق العمل ومواكبة التطور التقني السريع.
+            </p>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="info-card p-4 rounded-4 border-0 shadow-sm">
+                        <div class="icon-circle bg-warning-soft text-warning mb-3">
+                            <i class="fas fa-bullseye fa-2x"></i>
+                        </div>
+                        <h5 class="fw-bold">رؤيتنا</h5>
+                        <p class="text-muted small mb-0">تخريج جيل قادر على المنافسة عالمياً في مجالات البرمجة والذكاء الاصطناعي.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-card p-4 rounded-4 border-0 shadow-sm">
+                        <div class="icon-circle bg-danger-soft text-danger mb-3">
+                            <i class="fas fa-heart fa-2x"></i>
+                        </div>
+                        <h5 class="fw-bold">قيمنا</h5>
+                        <p class="text-muted small mb-0">الالتزام بالجودة العالية، دعم الطلاب المستمر، وتطوير المحتوى دورياً.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

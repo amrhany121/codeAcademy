@@ -1,0 +1,247 @@
+﻿@model projectwdt.Models.Course
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show shadow" role="alert" style="position: fixed; top: 20px; right: 20px; z-index: 9999; min-width: 300px; border-radius: 10px;">
+        <i class="fas fa-check-circle me-2"></i> <strong>تم بنجاح!</strong> @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container mt-5" dir="rtl">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm mb-4" style="border-radius: 15px;">
+                <div class="card-body p-4">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a asp-action="Index" class="text-decoration-none">الكورسات</a></li>
+                            <li class="breadcrumb-item active">@Model.Category?.CategoryName</li>
+                        </ol>
+                    </nav>
+
+                    <h1 class="display-6 fw-bold mb-3 text-dark">@Model.Title</h1>
+                    <p class="text-muted mb-4" style="line-height: 1.8; font-size: 1.1rem;">@Model.Description</p>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="info-pill d-flex align-items-center p-3 bg-light rounded-3">
+                                <i class="fas fa-chalkboard-user fa-lg text-primary ms-3"></i>
+                                <div>
+                                    <small class="text-muted d-block">المدرس</small>
+                                    <span class="fw-bold">@Model.Instructor?.Name</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-pill d-flex align-items-center p-3 bg-light rounded-3">
+                                <i class="fas fa-calendar-alt fa-lg text-info ms-3"></i>
+                                <div>
+                                    <small class="text-muted d-block">تاريخ الإضافة</small>
+                                    <span class="fw-bold">@Model.CreatedAt.ToString("yyyy/MM/dd")</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 text-center">
+                        <div class="col-4">
+                            <div class="p-3 border rounded-3 bg-white shadow-sm stats-box">
+                                <h4 class="mb-0 fw-bold text-primary">@ViewBag.LessonsCount</h4>
+                                <small class="text-muted">دروس</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-3 border rounded-3 bg-white shadow-sm stats-box">
+                                <h4 class="mb-0 fw-bold text-success">@ViewBag.StudentsCount</h4>
+                                <small class="text-muted">طلاب</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-3 border rounded-3 bg-white shadow-sm stats-box">
+                                <h4 class="mb-0 fw-bold text-warning">@ViewBag.AverageRating <i class="fas fa-star small"></i></h4>
+                                <small class="text-muted">تقييم</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @* عرض الدروس فقط في حالة الاشتراك والدفع *@
+            @if (User.Identity.IsAuthenticated && ViewBag.IsEnrolled && ViewBag.IsPaid)
+            {
+                <div class="card border-0 shadow-sm mt-4" style="border-radius: 15px;">
+                    <div class="card-header bg-dark text-white py-3" style="border-radius: 15px 15px 0 0;">
+                        <h5 class="mb-0"><i class="fas fa-play-circle ms-2"></i> محتوى الكورس المتاح لك</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            @foreach (var lesson in Model.Lessons.OrderBy(l => l.Order))
+                            {
+                                <div class="list-group-item p-3 border-0 border-bottom d-flex justify-content-between align-items-center lesson-item">
+                                    <div class="d-flex align-items-center">
+                                        <div class="lesson-number ms-3">@lesson.Order</div>
+                                        <div>
+                                            <h6 class="mb-0 fw-bold">@lesson.Title</h6>
+                                            <small class="text-muted"><i class="far fa-clock ms-1"></i> @lesson.Duration</small>
+                                        </div>
+                                    </div>
+                                    <a href="@Url.Action("Watch", "Lessons", new { courseId = Model.CourseId, lessonId = lesson.LessonId })" class="btn btn-sm btn-primary rounded-pill px-4">
+                                        مشاهدة <i class="fas fa-chevron-left me-1 small"></i>
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-lg-4">
+            <div class="sticky-top" style="top: 20px;">
+                <div class="card border-0 shadow mb-4" style="border-radius: 15px; overflow: hidden;">
+                    <div class="position-relative">
+                        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                        {
+                            <img src="~/images/@Model.ImageUrl"
+                                 class="card-img-top"
+                                 style="height: 220px; object-fit: cover;">
+                        }
+                        else
+                        {
+                            <div class="bg-secondary d-flex align-items-center justify-content-center text-white" style="height: 220px;">
+                                <i class="fas fa-book-open fa-4x"></i>
+                            </div>
+                        }
+
+                        <div class="price-tag bg-primary text-white p-2 px-3 fw-bold shadow">
+                            @(Model.Price == 0 ? "مجاني" : Model.Price + " $")
+                        </div>
+                    </div>
+
+                    <div class="card-body p-4 text-center">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            @* زر السلة/المفضلة *@
+                            <div class="mb-3">
+                                <form asp-controller="Wishlist" asp-action="AddToWishlist" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="courseId" value="@Model.CourseId" />
+                                    <button type="submit" class="btn btn-outline-primary w-100 rounded-pill fw-bold border-2 shadow-sm">
+                                        إضافة للسلة <i class="fas fa-shopping-cart ms-2"></i>
+                                    </button>
+                                </form>
+                            </div>
+
+                            @if (ViewBag.IsEnrolled)
+                            {
+                                if (ViewBag.IsPaid)
+                                {
+                                    <a href="@Url.Action("Watch", "Lessons", new { courseId = Model.CourseId })" class="btn btn-primary btn-lg w-100 mb-3 rounded-pill fw-bold">
+                                        <i class="fas fa-play me-2"></i> استكمال المشاهدة
+                                    </a>
+                                }
+                                else
+                                {
+                                    @* زر الدفع للطلبات المعلقة *@
+                                    <form asp-controller="Orders" asp-action="Checkout" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="courseId" value="@Model.CourseId" />
+                                        <button type="submit" class="btn btn-warning btn-lg w-100 mb-3 rounded-pill fw-bold">
+                                            <i class="fas fa-credit-card me-2"></i> ادفع لتفعيل الكورس
+                                        </button>
+                                    </form>
+                                }
+
+                                <form asp-action="Unenroll" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@Model.CourseId" />
+                                    <button type="submit" class="btn btn-link btn-sm text-danger text-decoration-none" onclick="return confirm('إلغاء الاشتراك؟')">إلغاء الاشتراك في الكورس</button>
+                                </form>
+                            }
+                            else
+                            {
+                                @* زر الاشتراك والدفع الجديد *@
+                                <form asp-controller="Orders" asp-action="Checkout" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="courseId" value="@Model.CourseId" />
+                                    <button type="submit" class="btn btn-success btn-lg w-100 mb-3 rounded-pill fw-bold shadow-sm">
+                                        <i class="fas fa-bolt me-2"></i> اشترك الآن
+                                    </button>
+                                </form>
+                            }
+                        }
+                        else
+                        {
+                            <a asp-controller="Users" asp-action="Login" class="btn btn-primary btn-lg w-100 mb-3 rounded-pill fw-bold">سجل دخول للاشتراك</a>
+                        }
+
+                        <hr>
+
+                        <div class="text-end">
+                            <h6 class="fw-bold mb-3">يتضمن هذا الكورس:</h6>
+                            <ul class="list-unstyled small text-muted">
+                                <li class="mb-2"><i class="fas fa-infinity text-primary ms-2"></i> وصول كامل مدى الحياة</li>
+                                <li class="mb-2"><i class="fas fa-mobile-alt text-primary ms-2"></i> المشاهدة من الموبايل أو الكمبيوتر</li>
+                                <li class="mb-2"><i class="fas fa-certificate text-primary ms-2"></i> شهادة إتمام (عند الطلب)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f5f7f9;
+    }
+
+    .price-tag {
+        position: absolute;
+        bottom: 15px;
+        right: 15px;
+        border-radius: 8px;
+        font-size: 1.2rem;
+    }
+
+    .stats-box {
+        transition: 0.3s;
+        border: 1px solid #eee !important;
+    }
+
+        .stats-box:hover {
+            transform: translateY(-3px);
+            border-color: #0d6efd !important;
+        }
+
+    .lesson-item:hover {
+        background-color: #f8f9ff;
+    }
+
+    .lesson-number {
+        width: 30px;
+        height: 30px;
+        background: #eee;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 0.8rem;
+        color: #666;
+    }
+
+    .info-pill {
+        transition: 0.3s;
+    }
+
+        .info-pill:hover {
+            background-color: #e9ecef !important;
+        }
+</style>

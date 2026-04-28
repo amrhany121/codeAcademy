@@ -1,0 +1,147 @@
+﻿@model projectwdt.Models.Users
+
+@{
+    ViewData["Title"] = "حذف المستخدم";
+}
+
+<style>
+    /* ستايل صفحة حذف المستخدم الموحد */
+    .delete-user-card {
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(220, 53, 69, 0.1);
+        overflow: hidden;
+        border: none;
+    }
+
+    .delete-user-header {
+        background: linear-gradient(135deg, #dc3545 0%, #a71d2a 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .warning-icon {
+        font-size: 3.5rem;
+        margin-bottom: 15px;
+        display: block;
+        animation: shake 0.5s infinite;
+    }
+
+    /* الهروب من Razor باستخدام @@ */
+    @@keyframes shake {
+        0%, 100% {
+            transform: rotate(0);
+        }
+
+        25% {
+            transform: rotate(5deg);
+        }
+
+        75% {
+            transform: rotate(-5deg);
+        }
+    }
+
+    .user-info-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 0;
+        border-bottom: 1px solid #f1f3f5;
+    }
+
+        .user-info-row:last-child {
+            border-bottom: none;
+        }
+
+    .label-tag {
+        font-weight: bold;
+        color: #4a5568;
+    }
+
+    .value-tag {
+        color: #718096;
+        font-weight: 600;
+    }
+
+    .role-badge {
+        padding: 5px 12px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        background: #fff5f5;
+        color: #e53e3e;
+        border: 1px solid #feb2b2;
+    }
+
+    .btn-delete-confirm {
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 12px;
+        font-weight: bold;
+        width: 100%;
+        transition: 0.3s;
+    }
+
+        .btn-delete-confirm:hover {
+            background: #a71d2a;
+            box-shadow: 0 8px 20px rgba(220, 53, 69, 0.3);
+            transform: translateY(-2px);
+            color: white;
+        }
+</style>
+
+<div class="container py-5 text-end" dir="rtl">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card delete-user-card shadow-lg">
+
+                @* الرأس التحذيري *@
+                <div class="delete-user-header">
+                    <i class="fas fa-user-slash warning-icon"></i>
+                    <h3 class="fw-bold mb-1">تأكيد حذف الحساب</h3>
+                    <p class="mb-0 opacity-75 small">تحذير: هذا الإجراء لا يمكن التراجع عنه وسيتم مسح كافة البيانات.</p>
+                </div>
+
+                @* عرض البيانات *@
+                <div class="card-body p-4 p-md-5">
+                    <div class="user-info-row">
+                        <span class="label-tag">اسم المستخدم:</span>
+                        <span class="value-tag">@Model.Name</span>
+                    </div>
+                    <div class="user-info-row">
+                        <span class="label-tag">البريد الإلكتروني:</span>
+                        <span class="value-tag text-start">@Model.Email</span>
+                    </div>
+                    <div class="user-info-row">
+                        <span class="label-tag">نوع الحساب:</span>
+                        <span class="role-badge">@Model.Role</span>
+                    </div>
+                    <div class="user-info-row">
+                        <span class="label-tag">تاريخ الانضمام:</span>
+                        <span class="value-tag" dir="ltr">@Model.CreatedAt.ToString("yyyy-MM-dd")</span>
+                    </div>
+
+                    @* أزرار الأكشن *@
+                    <div class="mt-5 text-center">
+                        <form asp-action="Delete">
+                            @* التأكد من وجود الـ ID *@
+                            <input type="hidden" asp-for="UserId" />
+
+                            <button type="submit" class="btn btn-delete-confirm mb-3 shadow-sm">
+                                <i class="fas fa-trash-alt ms-2"></i> تأكيد الحذف النهائي
+                            </button>
+
+                            <br />
+                            <a asp-action="Index" class="text-secondary text-decoration-none small fw-bold">
+                                <i class="fas fa-arrow-right ms-1"></i> تراجع والعودة للقائمة
+                            </a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

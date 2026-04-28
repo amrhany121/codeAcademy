@@ -1,0 +1,75 @@
+﻿@model IEnumerable<projectwdt.Models.Enrollment>
+
+<div class="container mt-5" dir="rtl">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary"><i class="fas fa-graduation-cap me-2"></i> دوراتي التدريبية</h2>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center shadow-sm">
+            <h5>لم تشترك في أي كورس بعد!</h5>
+            <a href="/Courses" class="btn btn-primary mt-2">تصفح الكورسات المتاحة</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm enrollment-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="badge bg-light text-dark rounded-pill shadow-sm">@item.Course?.Category?.CategoryName</span>
+                                @if (item.IsPaid)
+                                {
+                                    <span class="badge bg-success status-dot">تم الدفع</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark status-dot">بانتظار الدفع</span>
+                                }
+                            </div>
+                            <h5 class="card-title fw-bold mt-3">@item.Course?.Title</h5>
+                            <p class="text-muted small mb-3">بواسطة: @item.Course?.Instructor?.Name</p>
+
+                            <div class="d-grid gap-2">
+                                @if (item.IsPaid)
+                                {
+                                    <a href="/Courses/Details/@item.CourseId" class="btn btn-primary btn-sm rounded-pill">دخول المحتوى</a>
+                                }
+                                else
+                                {
+                                    <button class="btn btn-outline-secondary btn-sm rounded-pill disabled">المحتوى مقفل</button>
+                                    <form asp-action="Unenroll" method="post">
+                                        <input type="hidden" name="enrollmentId" value="@item.EnrollmentId" />
+                                        <button type="submit" class="btn btn-link btn-sm text-danger w-100">إلغاء الاشتراك</button>
+                                    </form>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    .enrollment-card {
+        transition: transform 0.3s ease;
+        border-radius: 15px;
+    }
+
+        .enrollment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+
+    .status-dot {
+        padding: 0.5em 1em;
+        border-radius: 50px;
+        font-size: 0.75rem;
+    }
+</style>

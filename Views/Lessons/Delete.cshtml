@@ -1,0 +1,65 @@
+﻿@model projectwdt.Models.Lesson
+
+@{
+    ViewData["Title"] = "حذف الدرس";
+}
+
+<div class="container mt-4 text-end" dir="rtl">
+    <h1 class="fw-bold text-danger">حذف الدرس</h1>
+    <h4 class="text-muted">هل أنت متأكد من رغبتك في حذف هذا الدرس نهائياً؟</h4>
+    <hr style="border-top: 2px solid #dc3545; opacity: 0.5;" />
+
+    <div class="row justify-content-end">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-danger text-white fw-bold">
+                    <i class="fas fa-exclamation-triangle ms-2"></i> تأكيد عملية الحذف
+                </div>
+                <div class="card-body p-4">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-3 fw-bold text-dark">
+                            @Html.DisplayNameFor(model => model.Title)
+                        </dt>
+                        <dd class="col-sm-9">
+                            @Html.DisplayFor(model => model.Title)
+                        </dd>
+
+                        <dt class="col-sm-3 fw-bold text-dark">
+                            @Html.DisplayNameFor(model => model.VideoUrl)
+                        </dt>
+                        <dd class="col-sm-9 text-ltr text-end">
+                            <span class="badge bg-light text-dark border">@Html.DisplayFor(model => model.VideoUrl)</span>
+                        </dd>
+
+                        <dt class="col-sm-3 fw-bold text-dark">
+                            @Html.DisplayNameFor(model => model.Order)
+                        </dt>
+                        <dd class="col-sm-9">
+                            @Html.DisplayFor(model => model.Order)
+                        </dd>
+
+                        <dt class="col-sm-3 fw-bold text-dark">
+                            @Html.DisplayNameFor(model => model.Course)
+                        </dt>
+                        <dd class="col-sm-9 font-weight-bold text-primary">
+                            @Html.DisplayFor(model => model.Course.Title)
+                        </dd>
+                    </dl>
+                </div>
+                <div class="card-footer bg-light">
+                    <form asp-action="Delete" class="d-flex gap-2 justify-content-start">
+                        <input type="hidden" asp-for="LessonId" />
+
+                        <button type="submit" class="btn btn-danger fw-bold px-4 shadow-sm" style="border-radius: 8px;">
+                            <i class="fas fa-trash-alt"></i> تأكيد حذف الدرس
+                        </button>
+
+                        <a asp-action="Index" class="btn btn-outline-secondary fw-bold px-4 shadow-sm" style="border-radius: 8px;">
+                            <i class="fas fa-arrow-right"></i> إلغاء العودة
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

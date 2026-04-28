@@ -1,0 +1,98 @@
+﻿@model projectwdt.Models.Lesson
+
+@{
+    ViewData["Title"] = "مشاهدة الدرس";
+    var allLessons = ViewBag.AllLessons as List<projectwdt.Models.Lesson>;
+}
+
+<div class="container-fluid mt-4" dir="rtl">
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-sm border-0" style="border-radius: 12px; overflow: hidden;">
+                <div class="card-header border-0 text-white py-3" style="background-color: #1a1a1a;">
+                    <h5 class="mb-0 fw-bold"><i class="fas fa-list-ul ms-2"></i> محتوى الكورس</h5>
+                </div>
+                <div class="list-group list-group-flush" style="max-height: 600px; overflow-y: auto;">
+                    @foreach (var item in allLessons)
+                    {
+                        bool isActive = item.LessonId == Model.LessonId;
+                        <a href="@Url.Action("Watch", new { courseId = item.CourseId, lessonId = item.LessonId })"
+                           class="list-group-item list-group-item-action d-flex align-items-center py-3 @(isActive ? "active-lesson" : "")"
+                           style="@(isActive ? "background-color: #eef0ff; border-right: 5px solid #2d34e3; color: #2d34e3;" : "")">
+                            <i class="fas @(isActive ? "fa-play-circle" : "fa-lock-open") ms-2 @(isActive ? "" : "text-muted")"></i>
+                            <span class="fw-bold">@item.Title</span>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card shadow-sm border-0" style="border-radius: 15px; overflow: hidden;">
+                <div class="card-body p-0 bg-dark">
+                    @if (Model != null && !string.IsNullOrEmpty(Model.VideoUrl))
+                    {
+                        <div class="ratio ratio-16x9">
+                            <video width="100%" controls controlsList="nodownload" class="shadow-lg">
+                                <source src="@Model.VideoUrl" type="video/mp4">
+                                متصفحك لا يدعم تشغيل الفيديو.
+                            </video>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <div class="alert alert-warning d-inline-block m-5">
+                                <i class="fas fa-exclamation-circle"></i> لا يوجد فيديو متاح لهذا الدرس حالياً.
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="card-footer bg-white p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h2 class="fw-bold mb-1" style="color: #1a1a1a;">@Model?.Title</h2>
+                            <p class="text-muted"><i class="far fa-clock ms-1"></i> درس رقم @Model?.Order في الكورس</p>
+                        </div>
+                        <button class="btn btn-primary fw-bold px-4 py-2 shadow-sm" style="background-color: #2d34e3; border: none; border-radius: 8px;">
+                            <i class="fas fa-check-circle ms-1"></i> تم إكمال الدرس
+                        </button>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <div class="lesson-description">
+                        <h5 class="fw-bold mb-3" style="color: #2d34e3;"><i class="fas fa-info-circle ms-1"></i> عن هذا الدرس:</h5>
+                        <p class="text-secondary" style="line-height: 1.8; font-size: 1.1rem;">
+                            @(string.IsNullOrEmpty(Model?.Description) ? "لا يوجد وصف متاح لهذا الدرس." : Model.Description)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* تحسين شكل التمرير في القائمة */
+    .list-group::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .list-group::-webkit-scrollbar-thumb {
+        background-color: #ccc;
+        border-radius: 10px;
+    }
+
+    .active-lesson {
+        z-index: 2;
+        color: #2d34e3 !important;
+        background-color: #f0f2ff !important;
+        border-color: transparent !important;
+    }
+
+    .list-group-item:hover {
+        background-color: #f8f9fa;
+    }
+</style>

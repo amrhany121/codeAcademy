@@ -1,0 +1,112 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "خطأ في النظام";
+}
+
+<style>
+    .error-container {
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .error-card {
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        padding: 40px;
+        text-align: center;
+        max-width: 600px;
+        width: 100%;
+        border-top: 5px solid #dc3545;
+    }
+
+    .error-icon {
+        font-size: 5rem;
+        color: #dc3545;
+        margin-bottom: 20px;
+        animation: pulse 2s infinite;
+    }
+
+    @@keyframes pulse {
+        0% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.05);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    .request-id-box {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 10px;
+        border-right: 4px solid #2d34e3;
+        margin: 20px 0;
+        font-family: 'Courier New', Courier, monospace;
+    }
+
+    .btn-home {
+        background: linear-gradient(135deg, #2d34e3 0%, #1a1f9e 100%);
+        color: white !important;
+        border-radius: 12px;
+        padding: 12px 30px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+        display: inline-block;
+    }
+
+        .btn-home:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(45, 52, 227, 0.3);
+        }
+
+    .dev-mode-note {
+        font-size: 0.85rem;
+        color: #718096;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #edf2f7;
+    }
+</style>
+
+<div class="container error-container" dir="rtl">
+    <div class="error-card">
+        <i class="fas fa-exclamation-circle error-icon"></i>
+
+        <h2 class="fw-bold text-dark mb-3">عفواً! حدث خطأ غير متوقع</h2>
+        <p class="text-muted mb-4">
+            يبدو أن هناك مشكلة فنية حدثت أثناء معالجة طلبك. فريقنا التقني يعمل دائماً على تحسين التجربة.
+        </p>
+
+        @if (Model.ShowRequestId)
+        {
+            <div class="request-id-box text-start">
+                <strong class="text-dark">رقم تتبع الطلب (Request ID):</strong>
+                <code class="d-block mt-2 text-primary">@Model.RequestId</code>
+            </div>
+        }
+
+        <div class="mt-4">
+            <a href="/" class="btn-home">
+                <i class="fas fa-home ms-2"></i> العودة للصفحة الرئيسية
+            </a>
+        </div>
+
+        @* الملاحظات دي بتظهر للمطورين بس *@
+        <div class="dev-mode-note">
+            <p class="mb-1"><strong>ملاحظة للمطور:</strong></p>
+            <p class="mb-0 small">
+                يمكنك تفعيل <strong>Development Mode</strong> للحصول على تفاصيل أكثر دقة حول سبب المشكلة.
+                لا تقم بتفعيل هذا الوضع في النسخة النهائية للموقع (Production).
+            </p>
+        </div>
+    </div>
+</div>

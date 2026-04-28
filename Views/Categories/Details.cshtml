@@ -1,0 +1,40 @@
+﻿@model projectwdt.Models.Category
+
+@{
+    ViewData["Title"] = "تفاصيل القسم";
+}
+
+<div class="container mt-4 text-end">
+    <h1 class="fw-bold" style="color: #1a1a1a;">تفاصيل القسم</h1>
+    <h4 class="text-muted">عرض البيانات المسجلة</h4>
+    <hr style="border-top: 2px solid #2d34e3; opacity: 1;" />
+
+    <div class="row justify-content-end">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white fw-bold">
+                    <i class="fas fa-info-circle ms-2"></i> معلومات القسم
+                </div>
+                <div class="card-body p-4">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-3 fw-bold text-primary">
+                            @Html.DisplayNameFor(model => model.CategoryName)
+                        </dt>
+                        <dd class="col-sm-9 fs-5">
+                            @Html.DisplayFor(model => model.CategoryName)
+                        </dd>
+                    </dl>
+                </div>
+                <div class="card-footer bg-light d-flex gap-2 justify-content-start">
+                    <a asp-action="Edit" asp-route-id="@Model?.CategoryId" class="btn btn-primary fw-bold px-4" style="background-color: #2d34e3; border: none; border-radius: 8px;">
+                        <i class="fas fa-edit"></i> تعديل البيانات
+                    </a>
+
+                    <a asp-action="Index" class="btn btn-outline-secondary fw-bold px-4" style="border-radius: 8px;">
+                        <i class="fas fa-arrow-right"></i> عودة للقائمة
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,130 @@
+﻿@model projectwdt.Models.Wishlist
+
+@{
+    ViewData["Title"] = "تفاصيل السلة";
+}
+
+<style>
+    /* ستايل تفاصيل الأمنية المودرن */
+    .wish-details-card {
+        background: #ffffff;
+        border-radius: 25px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+        overflow: hidden;
+        border: none;
+    }
+
+    .wish-details-header {
+        background: linear-gradient(135deg, #f06292 0%, #d81b60 100%);
+        color: white;
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    .course-icon-box {
+        width: 80px;
+        height: 80px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 15px;
+        font-size: 2rem;
+        backdrop-filter: blur(5px);
+    }
+
+    .details-body {
+        padding: 30px;
+    }
+
+    .detail-item {
+        background: #fff;
+        padding: 15px 20px;
+        border-radius: 15px;
+        margin-bottom: 15px;
+        border: 1px solid #edf2f7;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: 0.3s;
+    }
+
+        .detail-item:hover {
+            background: #fdf2f8;
+            border-color: #f06292;
+        }
+
+    .detail-label {
+        font-weight: bold;
+        color: #718096;
+        font-size: 0.9rem;
+    }
+
+    .detail-value {
+        color: #2d3748;
+        font-weight: 700;
+    }
+
+    .btn-action-edit {
+        background: #d81b60;
+        color: white !important;
+        border-radius: 12px;
+        padding: 12px 25px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+        .btn-action-edit:hover {
+            background: #ad1457;
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.3);
+        }
+</style>
+
+<div class="container py-5 text-end" dir="rtl">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card wish-details-card">
+
+                @* الرأس *@
+                <div class="wish-details-header">
+                    <div class="course-icon-box">
+                        <i class="fas fa-bookmark"></i>
+                    </div>
+                    <h3 class="fw-bold mb-1">تفاصيل الكورس في السلة</h3>
+                    <p class="mb-0 opacity-75">مراجعة بيانات السلة المسجلة</p>
+                </div>
+
+                @* المحتوى *@
+                <div class="details-body">
+                    <div class="detail-item">
+                        <span class="detail-label"><i class="fas fa-book ms-2 text-pink"></i> اسم الكورس:</span>
+                        <span class="detail-value text-primary">@Model.Course.Title</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label"><i class="fas fa-user ms-2 text-pink"></i> صاحب السلة:</span>
+                        <span class="detail-value">@Model.User.Email</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label"><i class="fas fa-clock ms-2 text-pink"></i> تاريخ الإضافة:</span>
+                        <span class="detail-value" dir="ltr">@Model.AddedAt.ToString("yyyy-MM-dd")</span>
+                    </div>
+
+                    @* الأزرار *@
+                    <div class="mt-5 d-flex justify-content-between align-items-center">
+                        <a asp-action="Index" class="text-muted text-decoration-none fw-bold small">
+                            <i class="fas fa-arrow-right ms-1"></i> العودة للقائمة
+                        </a>
+                        <a asp-action="Edit" asp-route-id="@Model?.WishlistId" class="btn-action-edit shadow-sm">
+                            <i class="fas fa-pen-nib ms-2"></i> تعديل السلة
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

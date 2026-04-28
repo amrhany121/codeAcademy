@@ -1,0 +1,161 @@
+﻿@{
+    ViewData["Title"] = "تسجيل الدخول";
+}
+
+<style>
+    /* ستايل صفحة تسجيل الدخول الاحترافي */
+    .login-wrapper {
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fbfbfb; /* خلفية فاتحة مريحة */
+    }
+
+    .login-card {
+        border: none;
+        border-radius: 25px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.08) !important;
+        overflow: hidden;
+        background: #ffffff;
+    }
+
+    .login-header-accent {
+        height: 6px;
+        background: linear-gradient(90deg, #2d34e3, #00d2ff);
+    }
+
+    .input-group-custom {
+        background-color: #f8f9fa;
+        border: 2px solid #edf2f7;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: 0.3s;
+    }
+
+        .input-group-custom:focus-within {
+            border-color: #2d34e3;
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(45, 52, 227, 0.1);
+        }
+
+        .input-group-custom .form-control {
+            border: none;
+            background: transparent;
+            padding: 12px;
+        }
+
+        .input-group-custom .input-group-text {
+            border: none;
+            background: transparent;
+            color: #a0aec0;
+            padding-right: 15px;
+        }
+
+    .btn-login-main {
+        background: linear-gradient(135deg, #2d34e3 0%, #1a1f9e 100%);
+        border: none;
+        border-radius: 12px;
+        padding: 12px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        transition: 0.3s;
+    }
+
+        .btn-login-main:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(45, 52, 227, 0.3);
+        }
+
+    .btn-google {
+        border: 2px solid #e53e3e;
+        color: #e53e3e;
+        border-radius: 12px;
+        padding: 10px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+        .btn-google:hover {
+            background-color: #e53e3e;
+            color: white !important;
+        }
+
+    .brand-logo-text {
+        font-size: 1.8rem;
+        background: linear-gradient(135deg, #2d34e3 0%, #1a1f9e 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+</style>
+
+<div class="login-wrapper" dir="rtl">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card login-card">
+                    <div class="login-header-accent"></div>
+                    <div class="card-body p-4 p-md-5">
+
+                        <div class="text-center mb-5">
+                            <h3 class="fw-extrabold brand-logo-text mb-2">CodeAcademy</h3>
+                            <p class="text-muted small">سجل دخولك لمتابعة رحلة تعلمك</p>
+                        </div>
+
+                        <form asp-action="Login" method="post">
+                            <div class="form-group mb-4">
+                                <label class="fw-bold mb-2 small text-dark">البريد الإلكتروني</label>
+                                <div class="input-group input-group-custom">
+                                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                    <input name="email" type="email" class="form-control" placeholder="example@mail.com" required />
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="fw-bold mb-2 small text-dark">كلمة المرور</label>
+                                <div class="input-group input-group-custom">
+                                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                    <input name="password" type="password" class="form-control" placeholder="********" required />
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="remember">
+                                    <label class="form-check-label small text-muted" for="remember">تذكرني</label>
+                                </div>
+                                <a asp-action="ForgotPassword" class="small text-decoration-none fw-bold">نسيت كلمة السر؟</a>
+                            </div>
+
+                            @if (ViewBag.Error != null)
+                            {
+                                <div class="alert alert-danger border-0 py-2 small mb-4 rounded-3">
+                                    <i class="fas fa-exclamation-circle ms-2"></i> @ViewBag.Error
+                                </div>
+                            }
+
+                            <button type="submit" class="btn btn-primary btn-login-main w-100 shadow-sm">
+                                دخول <i class="fas fa-sign-in-alt ms-2"></i>
+                            </button>
+                        </form>
+
+                        <div class="text-center my-4 position-relative">
+                            <hr class="text-muted opacity-25">
+                            <span class="bg-white px-3 text-muted small position-absolute top-50 start-50 translate-middle">أو تابع بواسطة</span>
+                        </div>
+
+                        <div class="mb-3">
+                            <a asp-action="GoogleLogin" class="btn btn-google w-100 d-flex align-items-center justify-content-center">
+                                <i class="fab fa-google ms-2"></i> حساب جوجل
+                            </a>
+                        </div>
+
+                        <p class="text-center mb-0 mt-4 small text-muted">
+                            ليس لديك حساب؟ <a asp-action="Create" class="fw-bold text-primary text-decoration-none">سجل الآن مجاناً</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

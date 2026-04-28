@@ -1,0 +1,128 @@
+﻿@model IEnumerable<projectwdt.Models.Course>
+
+@{
+    ViewData["Title"] = "كورساتي";
+}
+
+<div class="container mt-5" dir="rtl">
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-8">
+            <h2 class="fw-bold text-dark"><i class="fa fa-book-reader text-warning ms-2"></i> رحلتي التعليمية</h2>
+            <p class="text-muted">أهلاً بك مجدداً! استكمل تعلمك من حيث توقفت.</p>
+        </div>
+        <div class="col-md-4 text-md-start">
+            <span class="badge bg-primary px-3 py-2 rounded-pill">
+                عدد الكورسات: @Model.Count()
+            </span>
+        </div>
+    </div>
+
+    <hr class="mb-5">
+
+    <div class="row">
+        @if (!Model.Any())
+        {
+            <div class="col-12 text-center py-5">
+                <div class="empty-state">
+                    <i class="fas fa-folder-open fa-4x text-light mb-3"></i>
+                    <h4 class="text-muted">لم تشترك في أي كورس بعد</h4>
+                    <p class="text-muted mb-4">ابدأ باستكشاف الكورسات المتاحة وابدأ رحلة نجاحك الآن.</p>
+                    <a asp-controller="Courses" asp-action="Index" class="btn btn-primary rounded-pill px-4">
+                        تصفح الكورسات المتاحة
+                    </a>
+                </div>
+            </div>
+        }
+        else
+        {
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 border-0 shadow-sm course-card-enrolled">
+                        <div class="position-relative">
+                            <img src="~/images/@item.ImageUrl"
+                                 class="card-img-top"
+                                 alt="@item.Title"
+                                 style="height: 180px; object-fit: cover; border-radius: 15px 15px 0 0;"
+                                 onerror="this.src='/images/default.jpg';">
+                            <div class="card-img-overlay d-flex align-items-start justify-content-end p-2">
+                                <span class="badge bg-dark bg-opacity-75">مفعل</span>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <small class="text-primary fw-bold mb-2 d-block">@(item.Category?.CategoryName ?? "عام")</small>
+
+                            <h5 class="card-title fw-bold text-dark mb-3">@item.Title</h5>
+
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-light rounded-circle p-2 ms-2">
+                                    <i class="fa fa-user-tie text-secondary"></i>
+                                </div>
+                                <span class="small text-muted">المدرس: @(item.Instructor?.Name ?? "غير محدد")</span>
+                            </div>
+
+                            <div class="progress-container mb-3">
+                                <div class="d-flex justify-content-between mb-1 small">
+                                    <span class="text-muted">نسبة الإنجاز</span>
+                                    <span class="text-primary fw-bold">0%</span>
+                                </div>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar bg-primary" role="progressbar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-footer bg-transparent border-0 p-3 pt-0">
+                            <div class="row g-2">
+                                <div class="col-9">
+                                    <a asp-action="Details" asp-route-id="@item.CourseId" class="btn btn-primary w-100 rounded-pill shadow-sm">
+                                        <i class="fas fa-play-circle ms-1"></i> دخول الكورس
+                                    </a>
+                                </div>
+                                <div class="col-3">
+                                    <button class="btn btn-outline-light text-muted w-100 rounded-pill border shadow-sm" title="مشاركة">
+                                        <i class="fas fa-share-alt"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #fcfcfc;
+    }
+
+    .course-card-enrolled {
+        border-radius: 15px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .course-card-enrolled:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important;
+        }
+
+    .empty-state {
+        background: #fff;
+        padding: 50px;
+        border-radius: 20px;
+        border: 2px dashed #eee;
+    }
+
+    .progress {
+        border-radius: 10px;
+        background-color: #eee;
+    }
+
+    .btn-primary {
+        background: linear-gradient(45deg, #0d6efd, #004dc7);
+        border: none;
+    }
+</style>

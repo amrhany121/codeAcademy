@@ -1,0 +1,196 @@
+﻿@model projectwdt.Models.Course
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container mt-4" dir="rtl">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header border-0 text-white p-4" style="background-color: #1a1a1a; border-radius: 8px 8px 0 0;">
+                    <h2 class="mb-0 fw-bold"><i class="fas fa-book-open me-2 text-warning"></i> @Model.Title</h2>
+                </div>
+
+                <div class="card-body p-4 bg-white">
+                    <div class="row mb-4 border-bottom pb-3">
+                        <div class="col-md-6 border-start">
+                            <dl class="row mb-0">
+                                <dt class="col-sm-4" style="color: #2d34e3;">القسم:</dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge px-3 py-2" style="background-color: #eef0ff; color: #2d34e3; border-radius: 50px;">
+                                        <i class="fas fa-tag"></i> @Model.Category?.CategoryName
+                                    </span>
+                                </dd>
+
+                                <dt class="col-sm-4 mt-2" style="color: #2d34e3;">المدرس:</dt>
+                                <dd class="col-sm-8 mt-2 fw-bold text-dark">
+                                    <i class="fas fa-user-tie text-secondary"></i> @Model.Instructor?.Name
+                                </dd>
+                            </dl>
+                        </div>
+
+                        <div class="col-md-6">
+                            <dl class="row mb-0">
+                                <dt class="col-sm-5" style="color: #2d34e3;">إحصائيات:</dt>
+                                <dd class="col-sm-7">
+                                    <div class="small mb-1"><i class="fas fa-video text-muted"></i> @ViewBag.LessonsCount درس</div>
+                                    <div class="small mb-1"><i class="fas fa-users text-muted"></i> @ViewBag.StudentsCount طالب</div>
+                                    <div class="small text-warning"><i class="fas fa-star"></i> @ViewBag.AverageRating (@ViewBag.ReviewsCount تقييم)</div>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.Description))
+                    {
+                        <div class="mb-4">
+                            <h5 class="fw-bold mb-3" style="color: #1a1a1a; border-right: 4px solid #2d34e3; padding-right: 10px;">وصف الكورس</h5>
+                            <p class="text-muted leading-relaxed" style="line-height: 1.8;">@Model.Description</p>
+                        </div>
+                    }
+
+                    @if (Model.Lessons != null && Model.Lessons.Any())
+                    {
+                        <div class="mt-4">
+                            <h5 class="mb-3 fw-bold" style="color: #1a1a1a;">
+                                <i class="fas fa-list-ul me-2" style="color: #2d34e3;"></i> محتوى الكورس
+                            </h5>
+                            <div class="list-group shadow-sm">
+                                @foreach (var lesson in Model.Lessons.OrderBy(l => l.Order))
+                                {
+                                    <div class="list-group-item list-group-item-action border-0 mb-2 shadow-sm" style="border-radius: 10px !important; background: #f8f9ff;">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <span class="badge rounded-circle p-2 bg-white text-primary border" style="width: 35px; height: 35px; display: inline-flex; align-items: center; justify-content: center;">@lesson.Order</span>
+                                                <span class="me-3 fw-bold text-dark">@lesson.Title</span>
+                                            </div>
+                                            <div>
+                                                @if (!string.IsNullOrEmpty(lesson.Duration))
+                                                {
+                                                    <small class="text-muted ms-3"><i class="far fa-clock"></i> @lesson.Duration</small>
+                                                }
+
+                                                @if (ViewBag.IsEnrolled && ViewBag.IsPaid)
+                                                {
+                                                    <a asp-action="Details" asp-controller="Lessons" asp-route-id="@lesson.LessonId" class="btn btn-sm btn-primary px-3 shadow-sm" style="background-color: #2d34e3; border-radius: 50px;">
+                                                        <i class="fas fa-play"></i> مشاهدة
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-light text-muted border px-3 py-2" style="border-radius: 50px;">
+                                                        <i class="fas fa-lock"></i> مقفل
+                                                    </span>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            @if (ViewBag.IsEnrolled)
+            {
+                <div class="card border-0 shadow-sm text-center p-4 mb-4" style="background-color: #e8f5e9; border-radius: 15px;">
+                    <div class="card-body">
+                        <i class="fas fa-check-circle text-success fa-3x mb-3"></i>
+                        <h5 class="fw-bold text-success">أنت مشترك بالفعل!</h5>
+                        <hr />
+                        <div class="mb-3">
+                            @if (ViewBag.IsPaid)
+                            {
+                                <span class="badge bg-success px-4 py-2" style="border-radius: 50px;">حسابك نشط ✅</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark px-4 py-2" style="border-radius: 50px;">انتظار الدفع ⏳</span>
+                            }
+                        </div>
+                        <div class="d-grid gap-2">
+                            @if (ViewBag.IsPaid)
+                            {
+                                <a href="@Url.Action("Watch", "Lessons", new { courseId = Model.CourseId })" class="btn btn-primary btn-lg fw-bold shadow" style="background-color: #2d34e3; border: none; border-radius: 10px;">
+                                    <i class="fas fa-play-circle me-1"></i> ابدأ التعلم الآن
+                                </a>
+                            }
+                            else
+                            {
+                                <a href="@Url.Action("Checkout", "Courses", new { id = Model.CourseId })" class="btn btn-success btn-lg fw-bold shadow" style="border-radius: 10px;">
+                                    <i class="fas fa-credit-card me-1"></i> إتمام الدفع
+                                </a>
+                            }
+
+                            <form asp-action="Unenroll" asp-controller="Courses" method="post" asp-route-id="@Model.CourseId"
+                                  onsubmit="return confirm('هل أنت متأكد من إلغاء التسجيل؟')">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-link text-danger mt-2">
+                                    <i class="fas fa-sign-out-alt"></i> إلغاء الاشتراك
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="card shadow-lg border-0 overflow-hidden" style="border-radius: 15px;">
+                    <div class="p-4 text-center text-white" style="background-color: #1a1a1a;">
+                        <h4 class="mb-0">استثمر في نفسك</h4>
+                    </div>
+                    <div class="card-body text-center p-4">
+                        <h2 class="fw-bold mb-3" style="color: #2d34e3;">
+                            @(Model.Price == 0 ? "مجاني 🎉" : $"{Model.Price} ج.م")
+                        </h2>
+
+                        @if (Model.Price > 0)
+                        {
+                            <ul class="list-unstyled text-end small mb-4">
+                                <li class="mb-2"><i class="fas fa-check-circle text-success ms-2"></i> وصول كامل لجميع الدروس</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success ms-2"></i> شهادة معتمدة من الأكاديمية</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success ms-2"></i> تواصل مباشر مع المدرس</li>
+                            </ul>
+                        }
+
+                        <div class="d-grid gap-3 mt-3">
+                            <form asp-action="Enroll" asp-controller="Courses" method="post" asp-route-id="@Model.CourseId">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-success btn-lg w-100 fw-bold shadow-sm" style="border-radius: 10px;">
+                                    <i class="fas fa-rocket me-1"></i>
+                                    @(Model.Price == 0 ? "سجل مجاناً الآن" : "اشترك في الكورس")
+                                </button>
+                            </form>
+
+                            <button class="btn btn-outline-danger w-100" style="border-radius: 10px;">
+                                <i class="far fa-heart me-1"></i> أضف للمفضلة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <div class="card mt-4 border-0 shadow-sm" style="border-radius: 15px;">
+                <div class="card-body">
+                    <h6 class="fw-bold border-bottom pb-2 mb-3" style="color: #1a1a1a;"><i class="fas fa-chart-bar text-primary ms-2"></i> نظرة عامة</h6>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">الطلاب الملتحقين:</span>
+                        <span class="fw-bold">@ViewBag.StudentsCount</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">المحتوى:</span>
+                        <span class="fw-bold">@ViewBag.LessonsCount درس</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">اللغة:</span>
+                        <span class="fw-bold text-primary">العربية</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

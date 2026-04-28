@@ -1,0 +1,93 @@
+﻿@model IEnumerable<projectwdt.Models.Enrollment>
+
+<div class="container mt-5" dir="rtl">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/Courses">الكورسات</a></li>
+            <li class="breadcrumb-item active">إدارة الطلاب</li>
+        </ol>
+    </nav>
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="card-header bg-white py-3 border-bottom-0">
+            <div class="d-flex justify-content-between align-items-center">
+                <h4 class="fw-bold mb-0 text-dark">طلاب كورس: <span class="text-primary">@ViewBag.CourseTitle</span></h4>
+                <span class="badge bg-primary-soft text-primary p-2">@Model.Count() طالب مسجل</span>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light text-secondary">
+                    <tr>
+                        <th class="ps-4">اسم الطالب</th>
+                        <th>تاريخ التسجيل</th>
+                        <th>الحالة المادية</th>
+                        <th class="text-center">الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar-sm me-3 bg-primary text-white rounded-circle d-flex align-items-center justify-content-center">
+                                        @item.User?.Name.Substring(0, 1)
+                                    </div>
+                                    <span class="fw-bold">@item.User?.Name</span>
+                                </div>
+                            </td>
+                            <td>@item.EnrolledAt.ToString("yyyy/MM/dd")</td>
+                            <td>
+                                @if (item.IsPaid)
+                                {
+                                    <span class="text-success"><i class="fas fa-check-circle me-1"></i> تم التأكيد</span>
+                                }
+                                else
+                                {
+                                    <span class="text-warning"><i class="fas fa-clock me-1"></i> لم يدفع بعد</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                @if (!item.IsPaid)
+                                {
+                                    <form asp-action="MarkAsPaid" method="post" class="d-inline">
+                                        <input type="hidden" name="enrollmentId" value="@item.EnrollmentId" />
+                                        <button type="submit" class="btn btn-sm btn-success px-3 rounded-pill">تأكيد الدفع</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <button class="btn btn-sm btn-light px-3 rounded-pill disabled text-muted">مكتمل</button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-primary-soft {
+        background-color: rgba(13, 110, 253, 0.1);
+    }
+
+    .avatar-sm {
+        width: 35px;
+        height: 35px;
+        font-weight: bold;
+    }
+
+    .table thead th {
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+    }
+
+    .card {
+        border-radius: 1rem;
+    }
+</style>

@@ -1,0 +1,131 @@
+﻿@model projectwdt.Models.LessonProgress
+
+@{
+    ViewData["Title"] = "حذف سجل التقدم";
+
+    // حل مشكلة الأرور: التعامل مع التاريخ سواء كان Nullable أو لا
+    string lastWatched = Model.LastWatchedAt.ToString("yyyy-MM-dd HH:mm");
+}
+
+<style>
+    .delete-card {
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(220, 53, 69, 0.1);
+        overflow: hidden;
+        border: none;
+    }
+
+    .delete-header {
+        background: linear-gradient(135deg, #dc3545 0%, #a71d2a 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .warning-icon {
+        font-size: 3.5rem;
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    .info-list {
+        padding: 30px;
+    }
+
+    .info-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #f1f3f5;
+    }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+    .label-text {
+        font-weight: bold;
+        color: #4a5568;
+    }
+
+    .value-text {
+        color: #718096;
+    }
+
+    .btn-delete-final {
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 12px;
+        font-weight: bold;
+        transition: 0.3s;
+        width: 100%;
+    }
+
+        .btn-delete-final:hover {
+            background: #a71d2a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+        }
+</style>
+
+<div class="container py-5 text-end" dir="rtl">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card delete-card">
+                <div class="delete-header">
+                    <i class="fas fa-exclamation-triangle warning-icon"></i>
+                    <h3 class="fw-bold mb-1">هل أنت متأكد؟</h3>
+                    <p class="mb-0 opacity-75">أنت على وشك حذف سجل تقدم الطالب، هذا الإجراء لا يمكن التراجع عنه.</p>
+                </div>
+
+                <div class="info-list">
+                    <div class="info-item">
+                        <span class="label-text">اسم الطالب:</span>
+                        <span class="value-text">@Model.User.Email</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label-text">الدرس:</span>
+                        <span class="value-text">@Model.Lesson.Title</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label-text">نسبة الإنجاز:</span>
+                        <span class="value-text">@Model.ProgressPercentage%</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label-text">آخر مشاهدة:</span>
+                        <span class="value-text" dir="ltr">@lastWatched</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label-text">الحالة:</span>
+                        <span class="value-text">@(Model.IsCompleted ? "مكتمل" : "قيد الدراسة")</span>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-light border-top text-center">
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="ProgressId" />
+                        <button type="submit" class="btn btn-delete-final mb-3">
+                            <i class="fas fa-trash-alt ms-2"></i> تأكيد الحذف النهائي
+                        </button>
+                        <br />
+                        <a asp-action="Index" class="text-muted text-decoration-none small">
+                            <i class="fas fa-arrow-right ms-1"></i> إلغاء والعودة للقائمة
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* حل مشكلة الـ 404 لصفحة الخصوصية *@
+@* تأكد يا بطل إن الـ Controller فيه الميثود دي بالضبط:
+public IActionResult Privacy() 
+{
+    return View();
+}
+وإن ملف الـ View اسمه Privacy.cshtml (أول حرف كابيتال) جوه فولدر Home
+*@

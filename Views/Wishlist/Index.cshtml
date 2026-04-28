@@ -1,0 +1,162 @@
+﻿@model IEnumerable<projectwdt.Models.Wishlist>
+
+@{
+    ViewData["Title"] = "السلة التعليمية";
+}
+
+<style>
+    /* ستايل شبكة المفضلة المودرن */
+    .wishlist-container {
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+
+    .wish-card {
+        border: none;
+        border-radius: 20px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        background: #fff;
+        overflow: hidden;
+        position: relative;
+    }
+
+        .wish-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1) !important;
+        }
+
+    .wish-card-header {
+        height: 10px;
+        background: linear-gradient(90deg, #f06292, #d81b60);
+    }
+
+    .course-title-custom {
+        color: #2d3748;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .course-desc-custom {
+        font-size: 0.9rem;
+        color: #718096;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        height: 45px;
+    }
+
+    .btn-view-course {
+        background: linear-gradient(135deg, #2d34e3 0%, #1a1f9e 100%);
+        color: white !important;
+        border-radius: 12px;
+        padding: 10px;
+        font-weight: bold;
+        border: none;
+        transition: 0.3s;
+    }
+
+        .btn-view-course:hover {
+            box-shadow: 0 5px 15px rgba(45, 52, 227, 0.3);
+            opacity: 0.9;
+        }
+
+    .btn-remove-wish {
+        color: #e53e3e;
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: bold;
+        background: none;
+        border: none;
+        transition: 0.3s;
+    }
+
+        .btn-remove-wish:hover {
+            color: #c53030;
+            text-decoration: underline;
+        }
+
+    .empty-state-box {
+        background: #fff;
+        border-radius: 30px;
+        padding: 60px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .wish-badge {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: rgba(240, 98, 146, 0.1);
+        color: #d81b60;
+        padding: 5px 12px;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container wishlist-container" dir="rtl">
+    @* رأس الصفحة *@
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h2 class="fw-extrabold mb-1">
+                <i class="fas fa-shopping-cart text-primary ms-2"></i> سلة المشتريات
+            </h2>
+            <p class="text-muted small">الكورسات التي خططت لتعلمها لاحقاً</p>
+        </div>
+        <a href="/Courses/Index" class="btn btn-outline-primary px-4 fw-bold rounded-pill shadow-sm">
+            <i class="fas fa-search ms-1"></i> اكتشف المزيد
+        </a>
+    </div>
+
+    <div class="row">
+        @if (Model == null || !Model.Any())
+        {
+            <div class="col-12 text-center">
+                <div class="empty-state-box">
+                    <div class="mb-4">
+                        <i class="fas fa-heart-broken fa-5x text-light" style="color: #edf2f7 !important;"></i>
+                    </div>
+                    <h4 class="fw-bold text-dark">قائمتك خالية حالياً</h4>
+                    <p class="text-muted">لم تقم بإضافة أي كورس إلى مفضلتك بعد. ابدأ رحلة التعلم الآن!</p>
+                    <a href="/Courses/Index" class="btn btn-primary mt-3 px-5 py-2 rounded-pill fw-bold">تصفح الكورسات</a>
+                </div>
+            </div>
+        }
+        else
+        {
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 wish-card shadow-sm">
+                        <div class="wish-card-header"></div>
+                        <div class="wish-badge">
+                            <i class="fas fa-bookmark ms-1"></i> مضافة
+                        </div>
+                        <div class="card-body text-end pt-5">
+                            <h5 class="course-title-custom">@item.Course?.Title</h5>
+                            <p class="course-desc-custom">@item.Course?.Description</p>
+                        </div>
+
+                        <div class="card-footer bg-white border-0 p-4 pt-0">
+                            <div class="d-grid gap-2">
+                                <a href="/Courses/Details/@item.CourseId" class="btn btn-view-course">
+                                    ابدأ التعلم الآن <i class="fas fa-play-circle me-2"></i>
+                                </a>
+
+                                <form action="/Wishlist/Delete/@item.WishlistId" method="post"
+                                      onsubmit="return confirm('هل تريد إزالة هذا الكورس من السلة؟')" class="text-center mt-2">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn-remove-wish">
+                                        <i class="fas fa-times-circle ms-1"></i> إزالة من قائمتي
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>

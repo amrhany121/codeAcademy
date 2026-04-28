@@ -1,0 +1,219 @@
+﻿@model IEnumerable<projectwdt.Models.LessonProgress>
+
+@{
+    ViewData["Title"] = "سجلات تقدم الطلاب";
+}
+
+<style>
+    .index-container {
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        padding: 30px;
+        margin-top: 30px;
+    }
+
+    .table-custom {
+        border-collapse: separate;
+        border-spacing: 0 15px;
+    }
+
+        .table-custom thead tr {
+            background: none;
+            border: none;
+        }
+
+        .table-custom thead th {
+            border: none;
+            color: #718096;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            padding: 10px 20px;
+        }
+
+        .table-custom tbody tr {
+            background-color: #f8f9fa;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+            .table-custom tbody tr:hover {
+                transform: scale(1.01);
+                box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+                background-color: #fff;
+            }
+
+        .table-custom td {
+            padding: 20px;
+            vertical-align: middle;
+            border: none;
+        }
+
+            .table-custom td:first-child {
+                border-radius: 0 15px 15px 0;
+            }
+
+            .table-custom td:last-child {
+                border-radius: 15px 0 0 15px;
+            }
+
+    .user-email {
+        font-weight: bold;
+        color: #2d3748;
+        display: block;
+    }
+
+    .lesson-title {
+        color: #718096;
+        font-size: 0.9rem;
+    }
+
+    /* Progress mini style */
+    .mini-progress {
+        height: 8px;
+        background-color: #edf2f7;
+        border-radius: 10px;
+        width: 100px;
+        display: inline-block;
+        margin-left: 10px;
+    }
+
+    .mini-progress-bar {
+        height: 100%;
+        border-radius: 10px;
+        background: linear-gradient(90deg, #2d34e3, #00d2ff);
+    }
+
+    .btn-action {
+        width: 35px;
+        height: 35px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        margin: 0 2px;
+        transition: 0.3s;
+        text-decoration: none !important;
+    }
+
+    .btn-edit-sm {
+        background: rgba(45, 52, 227, 0.1);
+        color: #2d34e3;
+    }
+
+    .btn-details-sm {
+        background: rgba(72, 187, 120, 0.1);
+        color: #38a169;
+    }
+
+    .btn-delete-sm {
+        background: rgba(229, 62, 62, 0.1);
+        color: #e53e3e;
+    }
+
+    .btn-action:hover {
+        transform: translateY(-3px);
+        color: white !important;
+    }
+
+    .btn-edit-sm:hover {
+        background: #2d34e3;
+    }
+
+    .btn-details-sm:hover {
+        background: #38a169;
+    }
+
+    .btn-delete-sm:hover {
+        background: #e53e3e;
+    }
+
+    .create-new-btn {
+        background: linear-gradient(135deg, #2d34e3 0%, #1a1f9e 100%);
+        color: white !important;
+        border-radius: 12px;
+        padding: 10px 25px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: 0.3s;
+        display: inline-block;
+    }
+
+        .create-new-btn:hover {
+            box-shadow: 0 5px 15px rgba(45, 52, 227, 0.4);
+            transform: translateY(-2px);
+        }
+</style>
+
+<div class="container py-4" dir="rtl">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-dark m-0">سجلات تقدم الطلاب</h2>
+        <a asp-action="Create" class="create-new-btn">
+            <i class="fas fa-plus ms-2"></i> إضافة سجل جديد
+        </a>
+    </div>
+
+    <div class="index-container">
+        <div class="table-responsive">
+            <table class="table table-custom text-end">
+                <thead>
+                    <tr>
+                        <th>الطالب والدرس</th>
+                        <th>نسبة الإنجاز</th>
+                        <th>الحالة</th>
+                        <th>آخر نشاط</th>
+                        <th>إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="user-email">@item.User.Email</span>
+                                <span class="lesson-title">@item.Lesson.Title</span>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center justify-content-end">
+                                    <span class="fw-bold ms-2">@item.ProgressPercentage%</span>
+                                    <div class="mini-progress">
+                                        <div class="mini-progress-bar" style="width: @item.ProgressPercentage%"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                @if (item.IsCompleted)
+                                {
+                                    <span class="badge rounded-pill bg-success-light" style="color: #0f5132; background: #d1e7dd; padding: 8px 15px;">مكتمل</span>
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill bg-warning-light" style="color: #856404; background: #fff3cd; padding: 8px 15px;">قيد الدراسة</span>
+                                }
+                            </td>
+                            <td>
+                                <small class="text-muted" dir="ltr">
+                                    @item.LastWatchedAt.ToString("yyyy-MM-dd")
+                                </small>
+                            </td>
+                            <td>
+                                <div class="d-flex">
+                                    <a asp-action="Edit" asp-route-id="@item.ProgressId" class="btn-action btn-edit-sm" title="تعديل">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a asp-action="Details" asp-route-id="@item.ProgressId" class="btn-action btn-details-sm" title="تفاصيل">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.ProgressId" class="btn-action btn-delete-sm" title="حذف">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

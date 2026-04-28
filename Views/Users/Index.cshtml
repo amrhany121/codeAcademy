@@ -1,0 +1,187 @@
+﻿@model IEnumerable<projectwdt.Models.Users>
+
+@{
+    ViewData["Title"] = "إدارة طاقم العمل";
+    // فلترة لعرض الإدارة والمدرسين فقط واستثناء الطلاب من هذه القائمة
+    var staffMembers = Model.Where(u => u.Role == "Admin" || u.Role == "Instructor").ToList();
+}
+
+<style>
+    .user-index-card {
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        padding: 25px;
+    }
+
+    .table-modern {
+        border-collapse: separate;
+        border-spacing: 0 12px;
+    }
+
+        .table-modern thead th {
+            border: none;
+            color: #718096;
+            font-weight: 700;
+            padding: 15px;
+        }
+
+        .table-modern tbody tr {
+            background-color: #f8f9fa;
+            transition: 0.3s;
+        }
+
+            .table-modern tbody tr:hover {
+                transform: scale(1.005);
+                background-color: #fff;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            }
+
+        .table-modern td {
+            padding: 15px;
+            vertical-align: middle;
+            border: none;
+        }
+
+            .table-modern td:first-child {
+                border-radius: 0 15px 15px 0;
+            }
+
+            .table-modern td:last-child {
+                border-radius: 15px 0 0 15px;
+            }
+
+    .role-badge {
+        padding: 8px 15px;
+        border-radius: 50px;
+        font-weight: bold;
+        font-size: 0.8rem;
+    }
+
+    .search-input-group {
+        max-width: 400px;
+        margin-bottom: 20px;
+    }
+
+        .search-input-group .form-control {
+            border-radius: 12px 0 0 12px;
+            border: 1px solid #edf2f7;
+        }
+
+        .search-input-group .input-group-text {
+            border-radius: 0 12px 12px 0;
+            background: #fff;
+            border: 1px solid #edf2f7;
+        }
+
+    .btn-create-custom {
+        background: linear-gradient(135deg, #2d34e3 0%, #1a1f9e 100%);
+        color: white !important;
+        border-radius: 12px;
+        padding: 10px 20px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+        .btn-create-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(45, 52, 227, 0.4);
+        }
+</style>
+
+<div class="container py-4 text-end" dir="rtl">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark m-0">إدارة طاقم العمل</h2>
+            <p class="text-muted small mb-0">عرض المديرين والمدرسين فقط</p>
+        </div>
+        <a asp-action="Create" class="btn-create-custom">
+            <i class="fas fa-plus-circle ms-2"></i> إضافة عضو جديد
+        </a>
+    </div>
+
+    @* حقل البحث الجديد *@
+    <div class="d-flex mb-3">
+        <div class="input-group search-input-group shadow-sm">
+            <span class="input-group-text"><i class="fas fa-search text-muted"></i></span>
+            <input type="text" id="staffSearch" class="form-control" placeholder="ابحث باسم المدرس أو البريد...">
+        </div>
+    </div>
+
+    <div class="user-index-card">
+        <div class="table-responsive">
+            <table class="table table-modern text-end" id="staffTable">
+                <thead>
+                    <tr>
+                        <th>العضو</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>الصلاحية</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in staffMembers)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center ms-3" style="width: 40px; height: 40px;">
+                                        <i class="fas fa-user-tie"></i>
+                                    </div>
+                                    <span class="fw-bold text-dark">@item.Name</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="text-muted small">@item.Email</span>
+                            </td>
+                            <td>
+                                @if (item.Role == "Admin")
+                                {
+                                    <span class="role-badge bg-danger text-white">مدير نظام</span>
+                                }
+                                else
+                                {
+                                    <span class="role-badge bg-info text-white">مدرس</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center justify-content-start">
+                                    <a asp-action="Details" asp-route-id="@item.UserId" class="btn btn-sm btn-outline-info ms-2" title="عرض التفاصيل">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+
+                                    <a asp-action="Edit" asp-route-id="@item.UserId" class="btn btn-sm btn-outline-primary ms-2" title="تعديل">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+
+                                    <form asp-action="Delete" asp-route-id="@item.UserId" method="post"
+                                          onsubmit="return confirm('هل أنت متأكد من حذف هذا العضو؟');" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="حذف">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // كود البحث الفوري
+            $("#staffSearch").on("keyup", function () {
+                var value = $(this).val().toLowerCase();
+                $("#staffTable tbody tr").filter(function () {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+                });
+            });
+        });
+    </script>
+}

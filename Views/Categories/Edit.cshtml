@@ -1,0 +1,44 @@
+﻿@model projectwdt.Models.Category
+
+@{
+    ViewData["Title"] = "تعديل القسم";
+}
+
+<div class="container mt-4 text-end">
+    <h1 class="fw-bold" style="color: #1a1a1a;">تعديل القسم</h1>
+    <h4 class="text-muted">بيانات القسم الحالي</h4>
+    <hr style="border-top: 2px solid #2d34e3; opacity: 1;" />
+
+    <div class="row justify-content-end">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-4">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" asp-for="CategoryId" />
+
+                    <div class="form-group mb-4">
+                        <label asp-for="CategoryName" class="control-label fw-bold mb-2">اسم القسم</label>
+                        <input asp-for="CategoryName" class="form-control shadow-sm" style="border-radius: 8px;" />
+                        <span asp-validation-for="CategoryName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group d-flex gap-2">
+                        <button type="submit" class="btn btn-primary fw-bold px-4 shadow-sm" style="background-color: #2d34e3; border: none; border-radius: 8px;">
+                            <i class="fas fa-save"></i> حفظ التعديلات
+                        </button>
+
+                        <a asp-action="Index" class="btn btn-outline-secondary fw-bold px-4 shadow-sm" style="border-radius: 8px;">
+                            <i class="fas fa-arrow-right"></i> العودة للقائمة
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

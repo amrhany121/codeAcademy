@@ -1,0 +1,141 @@
+﻿@model projectwdt.Models.Users
+
+@{
+    ViewData["Title"] = "تعديل بيانات المستخدم";
+}
+
+<style>
+    /* ستايل صفحة التعديل الموحد */
+    .edit-user-card {
+        border-radius: 20px;
+        border: none;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1) !important;
+        overflow: hidden;
+    }
+
+    .edit-user-header {
+        background: linear-gradient(135deg, #2d34e3 0%, #1a1f9e 100%);
+        padding: 30px;
+    }
+
+    .form-control-custom {
+        border-radius: 10px;
+        border: 2px solid #edf2f7;
+        padding: 12px 15px;
+        transition: all 0.3s;
+    }
+
+        .form-control-custom:focus {
+            border-color: #2d34e3;
+            box-shadow: 0 0 0 3px rgba(45, 52, 227, 0.1);
+            outline: none;
+        }
+
+    .btn-save-custom {
+        background: linear-gradient(135deg, #2d34e3 0%, #1a1f9e 100%);
+        border: none;
+        border-radius: 12px;
+        padding: 15px;
+        font-weight: bold;
+        font-size: 1.1rem;
+        color: white;
+        transition: 0.3s;
+    }
+
+        .btn-save-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(45, 52, 227, 0.3);
+            color: white;
+        }
+
+    .label-custom {
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .field-icon {
+        color: #2d34e3;
+        margin-left: 8px;
+    }
+</style>
+
+<div class="container py-5" dir="rtl">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6 text-end">
+            <div class="card edit-user-card">
+
+                <div class="edit-user-header text-white text-center">
+                    <h3 class="fw-bold mb-0"><i class="fas fa-user-edit ms-2"></i> تعديل الحساب</h3>
+                    <p class="opacity-75 mb-0 mt-2">تعديل بيانات: @Model.Name</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                        @* الحقل المخفي لضمان عدم ضياع الـ ID *@
+                        <input type="hidden" asp-for="UserId" />
+
+                        @* الاسم *@
+                        <div class="form-group mb-4">
+                            <label asp-for="Name" class="label-custom"><i class="fas fa-id-card field-icon"></i> الاسم الكامل</label>
+                            <input asp-for="Name" class="form-control form-control-custom" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+
+                        @* البريد *@
+                        <div class="form-group mb-4">
+                            <label asp-for="Email" class="label-custom"><i class="fas fa-envelope field-icon"></i> البريد الإلكتروني</label>
+                            <input asp-for="Email" class="form-control form-control-custom text-start" type="email" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        @* الباسورد *@
+                        <div class="form-group mb-4">
+                            <label asp-for="Password" class="label-custom"><i class="fas fa-lock field-icon"></i> كلمة المرور</label>
+                            <input asp-for="Password" class="form-control form-control-custom text-start" type="password" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        @* الرتبة *@
+                        <div class="form-group mb-4">
+                            <label asp-for="Role" class="label-custom"><i class="fas fa-users-cog field-icon"></i> الرتبة / الدور</label>
+                            <select asp-for="Role" class="form-select form-control-custom" asp-items="ViewBag.Roles">
+                                <option value="">-- اختر الرتبة --</option>
+                            </select>
+                            <span asp-validation-for="Role" class="text-danger small"></span>
+                        </div>
+
+                        @* تاريخ الإنشاء *@
+                        <div class="form-group mb-4">
+                            <label asp-for="CreatedAt" class="label-custom"><i class="fas fa-calendar-alt field-icon"></i> تاريخ الانضمام</label>
+                            <input asp-for="CreatedAt" class="form-control form-control-custom bg-light" readonly />
+                        </div>
+
+                        @* زر الحفظ *@
+                        <div class="form-group mt-5">
+                            <button type="submit" class="btn btn-save-custom w-100">
+                                <i class="fas fa-save ms-2"></i> حفظ التعديلات
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-footer bg-light text-center py-3">
+                    <a asp-action="Index" class="text-secondary text-decoration-none small fw-bold">
+                        <i class="fas fa-arrow-right ms-1"></i> إلغاء والعودة للقائمة
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,181 @@
+﻿@model IEnumerable<projectwdt.Models.Course>
+
+<style>
+        :root {
+                --royal-blue: #2d34e3; /* درجة الأزرق من الفيديو */
+                --light-bg: #ffffff;
+
+    }
+
+
+    /* Hero Section */
+        .hero-section {
+                background-color: var(--royal-blue);
+                color: white;
+                padding: 60px 0;
+                margin-top: -24px;
+                text-align: right; /* عشان المحتوى عربي */
+
+    }
+
+        .search-box-container {
+                position: relative;
+                max-width: 500px;
+                margin-right: 0; /* محاذاة لليمين */
+
+    }
+
+        .search-input-main {
+                width: 100%;
+                padding: 12px 45px 12px 15px;
+                border-radius: 8px;
+                border: none;
+                font-size: 1rem;
+
+    }
+
+        .search-icon-inside {
+                position: absolute;
+                right: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #888;
+
+    }
+
+
+    /* Features Section */
+        .feature-card {
+                padding: 30px 10px;
+                text-align: center;
+
+    }
+
+        .feature-icon-circle {
+                width: 60px;
+                height: 60px;
+                background: #f0f3ff;
+                color: var(--royal-blue);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                margin: 0 auto 15px;
+                font-size: 1.4rem;
+
+    }
+
+
+    /* Course Grid */
+        .course-grid-item {
+                border: 1px solid #eee;
+                border-radius: 12px;
+                overflow: hidden;
+                background: #fff;
+                transition: 0.3s;
+                margin-bottom: 25px;
+
+    }
+
+                .course-grid-item:hover {
+                        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+
+        }
+
+        .course-thumb {
+                height: 180px;
+                width: 100%;
+                object-fit: cover;
+
+    }
+
+        .price-text {
+                color: #2d3748;
+                font-weight: 800;
+                font-size: 1.1rem;
+
+    }
+
+        .btn-details-custom {
+                color: var(--royal-blue);
+                text-decoration: none;
+                font-weight: bold;
+                font-size: 0.9rem;
+
+    }
+</style>
+
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-7">
+                <h1 class="fw-bold mb-3">تعلم بلا حدود</h1>
+                <p class="lead mb-4 opacity-75">ابدأ، غير، أو طور مسيرتك المهنية مع آلاف الكورسات والشهادات المعتمدة.</p>
+
+                <div class="search-box-container">
+                    <form asp-controller="Courses" asp-action="Index" method="get">
+                        <i class="fas fa-search search-icon-inside"></i>
+                        <input type="text" name="searchTerm" class="search-input-main" placeholder="ماذا تريد أن تتعلم؟">
+                    </form>
+                </div>
+            </div>
+            <div class="col-md-5 d-none d-md-block">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=400" class="img-fluid rounded-3 shadow">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5 text-end" dir="rtl">
+    <div class="row">
+        <div class="col-md-4 feature-card">
+            <div class="feature-icon-circle"><i class="fas fa-graduation-cap"></i></div>
+            <h6 class="fw-bold">تعلم من الخبراء</h6>
+            <p class="text-muted small">دروس مقدمة من محترفين في الصناعة.</p>
+        </div>
+        <div class="col-md-4 feature-card">
+            <div class="feature-icon-circle"><i class="fas fa-users"></i></div>
+            <h6 class="fw-bold">انضم لمجتمعنا</h6>
+            <p class="text-muted small">تواصل مع أكثر من 50,000 متعلم نشط.</p>
+        </div>
+        <div class="col-md-4 feature-card">
+            <div class="feature-icon-circle"><i class="fas fa-certificate"></i></div>
+            <h6 class="fw-bold">احصل على شهادة</h6>
+            <p class="text-muted small">شهادات معتمدة لتوثيق مهاراتك.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container mb-5 text-end" dir="rtl">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <a asp-controller="Courses" asp-action="Index" class="btn-details-custom">عرض كل الكورسات ←</a>
+        <h3 class="fw-bold">الكورسات المميزة</h3>
+    </div>
+
+    <div class="row">
+        @foreach (var item in Model.Take(4))
+        {
+            <div class="col-lg-3 col-md-6">
+                <div class="course-grid-item shadow-sm">
+                    @* التعديل هنا: ضفنا المسار الصحيح و التيلدا *@
+                    <img src="~/images/@item.ImageUrl"
+                         class="course-thumb"
+                         alt="@item.Title"
+                         style="height: 200px; object-fit: cover; width: 100%;"
+                         onerror="this.src='/images/default.jpg';">
+
+                    <div class="p-3 text-end">
+                        <small class="text-primary fw-bold">@(item.Category?.CategoryName ?? "عام")</small>
+                        <h6 class="fw-bold my-1 text-dark">@item.Title</h6>
+                        <p class="text-muted small mb-3">د. @(item.Instructor?.Name ?? "أحمد")</p>
+
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <span class="price-text fw-bold text-success">@item.Price.ToString("N0") ج.م</span>
+                            <a asp-controller="Courses" asp-action="Details" asp-route-id="@item.CourseId" class="btn-details-custom">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>

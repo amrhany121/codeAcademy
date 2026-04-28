@@ -1,0 +1,54 @@
+﻿<div class="container mt-5 text-end" dir="rtl">
+    <h2 class="fw-bold mb-4">لوحة المعلومات والتقارير</h2>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="stats-card p-4 bg-white shadow-sm border-0 border-start border-primary border-5 rounded-3">
+                <h6 class="text-muted mb-2">إجمالي الاشتراكات</h6>
+                <h2 class="fw-bold text-dark mb-0">@ViewBag.TotalEnrollments</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stats-card p-4 bg-white shadow-sm border-0 border-start border-success border-5 rounded-3">
+                <h6 class="text-muted mb-2">الاشتراكات المدفوعة</h6>
+                <h2 class="fw-bold text-dark mb-0">@ViewBag.TotalPaidEnrollments</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stats-card p-4 bg-white shadow-sm border-0 border-start border-warning border-5 rounded-3">
+                <h6 class="text-muted mb-2">إجمالي الأرباح</h6>
+                <h2 class="fw-bold text-dark mb-0">@ViewBag.TotalRevenue.ToString("C")</h2>
+            </div>
+        </div>
+    </div>
+
+    @if (User.IsInRole("Admin") && ViewBag.TopCourses != null)
+    {
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body">
+                <h5 class="fw-bold mb-4">أفضل 5 كورسات أداءً</h5>
+                <div class="list-group list-group-flush">
+                    @foreach (var item in ViewBag.TopCourses)
+                    {
+                        <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-3">
+                            <div>
+                                <span class="fw-bold">@item.Course</span>
+                            </div>
+                            <span class="badge bg-primary rounded-pill px-3">@item.Count طلاب</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .stats-card {
+        transition: 0.3s;
+    }
+
+        .stats-card:hover {
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1) !important;
+        }
+</style>

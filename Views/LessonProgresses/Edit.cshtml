@@ -1,0 +1,128 @@
+﻿@model projectwdt.Models.LessonProgress
+
+@{
+    ViewData["Title"] = "تعديل التقدم";
+}
+
+<style>
+    .edit-card {
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        overflow: hidden;
+        border: none;
+    }
+
+    .edit-header {
+        background: linear-gradient(135deg, #2d34e3 0%, #1a1f9e 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .form-label-custom {
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .form-control-custom {
+        border-radius: 12px;
+        border: 2px solid #edf2f7;
+        padding: 12px;
+        transition: 0.3s;
+    }
+
+        .form-control-custom:focus {
+            border-color: #2d34e3;
+            box-shadow: 0 0 0 4px rgba(45, 52, 227, 0.1);
+        }
+
+    .btn-update {
+        background: linear-gradient(135deg, #2d34e3 0%, #1a1f9e 100%);
+        border: none;
+        color: white;
+        padding: 15px;
+        border-radius: 12px;
+        font-weight: bold;
+        width: 100%;
+        transition: 0.3s;
+    }
+
+        .btn-update:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(45, 52, 227, 0.3);
+        }
+</style>
+
+<div class="container py-5" dir="rtl">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 text-end">
+            <div class="card edit-card">
+                <div class="edit-header">
+                    <i class="fas fa-edit fa-2x mb-3"></i>
+                    <h3 class="fw-bold">تعديل بيانات التقدم</h3>
+                    <p class="mb-0 opacity-75">تحديث معلومات الدرس لـ @Model.User.Email</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        <input type="hidden" asp-for="ProgressId" />
+
+                        <div class="row g-4">
+                            @* مخفي لكن مطلوب للموديل *@
+                            <input type="hidden" asp-for="UserId" />
+                            <input type="hidden" asp-for="LessonId" />
+
+                            <div class="col-md-12">
+                                <label class="form-label-custom">الدرس الحالي</label>
+                                <input class="form-control form-control-custom bg-light" value="@Model.Lesson.Title" readonly />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="ProgressPercentage" class="form-label-custom">نسبة الإنجاز (%)</label>
+                                <input asp-for="ProgressPercentage" class="form-control form-control-custom" type="number" min="0" max="100" />
+                                <span asp-validation-for="ProgressPercentage" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6 d-flex align-items-end">
+                                <div class="form-check p-3 rounded-3 bg-light w-100 border">
+                                    <input class="form-check-input ms-2 me-0" asp-for="IsCompleted" />
+                                    <label class="form-check-label fw-bold" asp-for="IsCompleted">تم الإكمال نهائياً</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="LastWatchedAt" class="form-label-custom">تاريخ آخر مشاهدة</label>
+                                <input asp-for="LastWatchedAt" class="form-control form-control-custom" />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="CompletedAt" class="form-label-custom">تاريخ الإكمال</label>
+                                <input asp-for="CompletedAt" class="form-control form-control-custom" />
+                            </div>
+
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn-update">حفظ التغييرات</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-footer bg-white text-center p-3 border-top">
+                    <a asp-action="Index" class="text-muted text-decoration-none small">
+                        <i class="fas fa-arrow-right ms-1"></i> العودة للقائمة بدون حفظ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

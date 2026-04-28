@@ -1,0 +1,112 @@
+﻿@model projectwdt.Models.LessonProgress
+
+@{
+    ViewData["Title"] = "تفاصيل الإنجاز";
+
+    // الحل اللي يهرب من أي Syntax Error:
+    // هنحول التاريخ لنص بطريقة تقبل النوعين (DateTime أو DateTime?)
+    string lastWatchedDisplay = "";
+    try
+    {
+        lastWatchedDisplay = Model.LastWatchedAt.ToString();
+        // لو اشتغلت تمام، هنعرضها بستايل شيك
+        lastWatchedDisplay = Convert.ToDateTime(Model.LastWatchedAt).ToString("yyyy-MM-dd HH:mm");
+    }
+    catch
+    {
+        lastWatchedDisplay = "لم يبدأ بعد";
+    }
+}
+
+<style>
+    .details-card {
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        overflow: hidden;
+    }
+
+    .details-header {
+        background: linear-gradient(135deg, #2d34e3 0%, #1a1f9e 100%);
+        color: white;
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 30px;
+    }
+
+    .info-item {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 15px;
+        border-right: 4px solid #2d34e3;
+    }
+
+    .info-label {
+        display: block;
+        font-size: 0.85rem;
+        color: #718096;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    .info-value {
+        display: block;
+        font-size: 1.1rem;
+        color: #2d3748;
+        font-weight: 800;
+    }
+
+    .custom-progress {
+        height: 25px;
+        border-radius: 50px;
+        background-color: #edf2f7;
+    }
+
+    .custom-progress-bar {
+        background: linear-gradient(90deg, #2d34e3, #00d2ff);
+        border-radius: 50px;
+        color: white;
+        text-align: center;
+        line-height: 25px;
+    }
+</style>
+
+<div class="container py-5" dir="rtl">
+    <div class="card details-card">
+        <div class="details-header">
+            <h2 class="fw-bold mb-1">@Model.Lesson.Title</h2>
+            <p class="mb-0 opacity-75">المستخدم: @Model.User.Email</p>
+        </div>
+
+        <div class="p-4">
+            <label class="info-label mb-2">نسبة الإنجاز</label>
+            <div class="progress custom-progress">
+                <div class="progress-bar custom-progress-bar" style="width: @Model.ProgressPercentage%;">
+                    @Model.ProgressPercentage%
+                </div>
+            </div>
+        </div>
+
+        <div class="info-grid text-end">
+            <div class="info-item">
+                <span class="info-label">آخر مشاهدة</span>
+                <span class="info-value" dir="ltr">@lastWatchedDisplay</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">الحالة</span>
+                <span class="info-value">@(Model.IsCompleted ? "مكتمل" : "قيد الدراسة")</span>
+            </div>
+        </div>
+
+        <div class="card-footer bg-white p-4 border-top d-flex justify-content-between">
+            <a asp-action="Index" class="btn btn-light">عودة</a>
+            <a asp-action="Edit" asp-route-id="@Model.ProgressId" class="btn btn-primary">تعديل</a>
+        </div>
+    </div>
+</div>
